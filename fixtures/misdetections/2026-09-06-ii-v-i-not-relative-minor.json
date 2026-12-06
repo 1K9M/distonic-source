@@ -1,0 +1,9 @@
+{
+  "id": "2026-09-06-ii-v-i-not-relative-minor",
+  "reported": "2026-09-06",
+  "note": "Regression guard. A weight that scored better on the corpus called this A Aeolian; the ii-V-I says C.",
+  "source": "found while tuning opensOnTonic, 2026-09-06",
+  "sheet": "[Verse]\nAm   Dm   G    C\nAm   Dm   G    C",
+  "expect": { "key": "C Ionian" },
+  "status": "fixed"
+}

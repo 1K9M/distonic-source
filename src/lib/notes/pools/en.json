@@ -1,0 +1,3674 @@
+{
+ "version": "en-7",
+ "lang": "en",
+ "note": "Pool en-7: en-6 with the owner's 2026-10-03 note applied across the pool — each frame says what the chord does (colour, pull, promise kept or broken), bound to the same facts; the plain statements are held or kept as fallbacks.",
+ "entries": [
+  {
+   "id": "open.count.01",
+   "kind": "open",
+   "variant": "count",
+   "text": "{DistinctCount} chords in {section}, {outsideCount} of them with a note from outside the key.",
+   "asserts": "how many distinct chords the section uses, and how many of them are outside the key",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.count.02",
+   "kind": "open",
+   "variant": "count",
+   "text": "{Section} runs on {distinctCount} chords; {outsideCount} bring in a note from outside the key.",
+   "asserts": "how many distinct chords the section uses, and how many of them are outside the key",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.count.03",
+   "kind": "open",
+   "variant": "count",
+   "text": "Of {section}'s {distinctCount} chords, {outsideCount} step outside the key.",
+   "asserts": "how many distinct chords the section uses, and how many of them are outside the key",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.count.05",
+   "kind": "open",
+   "variant": "count",
+   "text": "{DistinctCount} chords carry {section}, and {outsideCount} of them leave the key.",
+   "asserts": "how many distinct chords the section uses, and how many of them are outside the key",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.count.06",
+   "kind": "open",
+   "variant": "count",
+   "text": "{Section}: {distinctCount} chords, {outsideCount} with a note the key doesn't have.",
+   "asserts": "how many distinct chords the section uses, and how many of them are outside the key",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.path.02",
+   "kind": "open",
+   "variant": "path",
+   "text": "{Section} is {distinctCount} chords with a line you can trace through their tones.",
+   "asserts": "how many distinct chords the section uses; a chord-tone path runs through them",
+   "requires": [
+    "distinctCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.move.01",
+   "kind": "open",
+   "variant": "move",
+   "text": "{Section} is {distinctCount} chords, all of them from the key.",
+   "asserts": "how many distinct chords the section uses, all of them in the key",
+   "requires": [
+    "distinctCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.move.02",
+   "kind": "open",
+   "variant": "move",
+   "text": "{DistinctCount} chords in {section}, none from outside the key.",
+   "asserts": "how many distinct chords the section uses, all of them in the key",
+   "requires": [
+    "distinctCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.move.03",
+   "kind": "open",
+   "variant": "move",
+   "text": "{Section} keeps to {distinctCount} chords, every one in the key.",
+   "asserts": "how many distinct chords the section uses, all of them in the key",
+   "requires": [
+    "distinctCount",
+    "section",
+    "several"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "path.closed.01",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Follow a voice through the chord tones and it comes back to {startNote}: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones and back to where it started; no voicing is claimed",
+   "requires": [
+    "path",
+    "startNote"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "path.closed.02",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Take a chord tone and follow it round: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones and back to where it started; no voicing is claimed",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "path.closed.03",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Trace a voice through the chord tones: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones and back to where it started; no voicing is claimed",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "path.closed.04",
+   "kind": "path",
+   "variant": "closed",
+   "text": "There's a line through the chord tones that ends where it started: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones and back to where it started; no voicing is claimed",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "path.closed.05",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Follow one chord tone chord to chord: {path}. The same pitch is spelled {sharp} on the way up and {flat} on the way down here.",
+   "asserts": "as above, and the same pitch is spelled two ways along the path",
+   "requires": [
+    "enharmonicPair",
+    "flat",
+    "path",
+    "sharp"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread",
+   "reuse": true
+  },
+  {
+   "id": "path.open.01",
+   "kind": "path",
+   "variant": "open",
+   "text": "Follow one chord tone chord to chord: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones; no voicing is claimed",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread",
+   "reuse": true
+  },
+  {
+   "id": "path.open.02",
+   "kind": "path",
+   "variant": "open",
+   "text": "There's a line through the chord tones here: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones; no voicing is claimed",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "path.open.03",
+   "kind": "path",
+   "variant": "open",
+   "text": "Take a chord tone and follow it: {path}.",
+   "asserts": "a tone can be followed by step through these chords' tones; no voicing is claimed",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "motion.up.01",
+   "kind": "motion",
+   "variant": "up",
+   "text": "From {chord} to {next}, {from} moves {direction} {interval} to {to}.",
+   "asserts": "a tone of this chord moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.up.02",
+   "kind": "motion",
+   "variant": "up",
+   "text": "Between {chord} and {next}, {from} goes {direction} {interval} to {to}.",
+   "asserts": "a tone of this chord moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.up.03",
+   "kind": "motion",
+   "variant": "up",
+   "text": "Going into {next}, the {from} of {chord} steps {direction} {interval} to {to}.",
+   "asserts": "a tone of this chord other than its root moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "fromNotRoot",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.up.04",
+   "kind": "motion",
+   "variant": "up",
+   "text": "{Chord}'s {from} climbs {interval} to {to} as {next} comes in.",
+   "asserts": "a tone of this chord other than its root moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "from",
+    "fromNotRoot",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.down.01",
+   "kind": "motion",
+   "variant": "down",
+   "text": "From {chord} to {next}, {from} moves {direction} {interval} to {to}.",
+   "asserts": "a tone of this chord moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.down.02",
+   "kind": "motion",
+   "variant": "down",
+   "text": "Between {chord} and {next}, {from} goes {direction} {interval} to {to}.",
+   "asserts": "a tone of this chord moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.down.03",
+   "kind": "motion",
+   "variant": "down",
+   "text": "Going into {next}, the {from} of {chord} steps {direction} {interval} to {to}.",
+   "asserts": "a tone of this chord other than its root moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "fromNotRoot",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "motion.down.04",
+   "kind": "motion",
+   "variant": "down",
+   "text": "{Chord}'s {from} drops {interval} to {to} as {next} comes in.",
+   "asserts": "a tone of this chord other than its root moves by the stated distance to a tone of the next chord",
+   "requires": [
+    "chord",
+    "from",
+    "fromNotRoot",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.01",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} fits {source} as its {numeral}, with {changedNotes} where the key has {changedFrom}.",
+   "asserts": "every note of the chord is in the named parallel scale, and it differs from the key's chord on that root by the named notes",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "numeral",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.02",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord}, {position}, can be read as borrowed from {source}: the {numeral}, {changedNotes} in place of {changedFrom}.",
+   "asserts": "every note of the chord is in the named parallel scale, and it differs from the key's chord on that root by the named notes",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "numeral",
+    "position",
+    "source"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.03",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Position} is {chord}, the {numeral} of {source}; the key's own chord there has {changedFrom}, and this one has {changedNotes}.",
+   "asserts": "every note of the chord is in the named parallel scale, and it differs from the key's chord on that root by the named notes",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "numeral",
+    "position",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.04",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} can be read as borrowed from {source}: as {numeral} it swaps {changedFrom} for {changedNotes}.",
+   "asserts": "the chord reads as borrowed from the named parallel scale; the changed notes are named",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "numeral",
+    "source"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.06",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} ({numeral}) fits {source}, bringing in {outsideNotes}.",
+   "asserts": "every note of the chord is in the named parallel scale; its outside notes are named",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.07",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Position} is {chord}, the {numeral} of {source}, with {outsideNotes} from outside the key.",
+   "asserts": "every note of the chord is in the named parallel scale; its outside notes are named",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "position",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.08",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} ({numeral}) belongs to {source}, not the key: the difference is {outsideNotes}.",
+   "asserts": "every note of the chord is in the named parallel scale; its outside notes are named",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "plain fallback only — 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "fallback": true
+  },
+  {
+   "id": "what.secondary-dominant.01",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} is {numeral}, the dominant of {targetChord}, and {next} is what follows it.",
+   "asserts": "the engine reads the chord as the dominant of the named degree; the chord that follows is named",
+   "requires": [
+    "chord",
+    "next",
+    "numeral",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.secondary-dominant.02",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} reads as {numeral}: it points at {targetChord}, and {next} comes next.",
+   "asserts": "the engine reads the chord as the dominant of the named degree; the chord that follows is named",
+   "requires": [
+    "chord",
+    "next",
+    "numeral",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "plain fallback only — 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "fallback": true
+  },
+  {
+   "id": "what.secondary-dominant.03",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Position} is {chord}, read as {numeral}, with {outsideNotes} outside the key.",
+   "asserts": "the engine reads the chord as the dominant of the named degree; the chord that follows is named",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "position"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.secondary-dominant.04",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} is {numeral}, with {outsideNotes} from outside the key; {next} follows it.",
+   "asserts": "the engine reads the chord as the dominant of the named degree; the chord that follows is named",
+   "requires": [
+    "chord",
+    "next",
+    "numeral",
+    "outsideNotes"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.tritone-sub.01",
+   "kind": "what",
+   "variant": "tritone-sub",
+   "text": "{Chord} can be read as {numeral}, a tritone substitute; {next} follows.",
+   "asserts": "the engine reads the chord as a tritone substitute; the chord that follows is named",
+   "requires": [
+    "chord",
+    "next",
+    "numeral"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "plain fallback only — 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "fallback": true
+  },
+  {
+   "id": "what.tritone-sub.02",
+   "kind": "what",
+   "variant": "tritone-sub",
+   "text": "{Chord} stands in for the dominant, read as {numeral}; {next} follows.",
+   "asserts": "the engine reads the chord as a tritone substitute; the chord that follows is named",
+   "requires": [
+    "chord",
+    "next",
+    "numeral"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.tritone-sub.03",
+   "kind": "what",
+   "variant": "tritone-sub",
+   "text": "{Position} is {chord}, {numeral} on this reading: the dominant's stand-in, going to {next}.",
+   "asserts": "the engine reads the chord as a tritone substitute; the chord that follows is named",
+   "requires": [
+    "chord",
+    "next",
+    "numeral",
+    "position"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.minor-dominant.01",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "{Chord} is the major {numeral}: its third, {leadingTone}, is the leading tone, {leadingInterval} under {tonic}.",
+   "asserts": "the chord is the major V of a minor-type key; its third is the leading tone, a semitone under the tonic",
+   "requires": [
+    "chord",
+    "leadingInterval",
+    "leadingTone",
+    "numeral",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: restates the chart (owner)",
+   "hold": true
+  },
+  {
+   "id": "what.minor-dominant.02",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "{Chord} is {numeral} with {leadingTone} as its third, {leadingInterval} below {tonic}.",
+   "asserts": "the chord is the major V of a minor-type key; its third is the leading tone, a semitone under the tonic",
+   "requires": [
+    "chord",
+    "leadingInterval",
+    "leadingTone",
+    "numeral",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "2026-10-03: plain fallback only, when no frame with a judgement fits",
+   "fallback": true
+  },
+  {
+   "id": "what.minor-dominant.03",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "{Position} is {chord}, the major {numeral}; its {leadingTone} sits {leadingInterval} under {tonic}.",
+   "asserts": "the chord is the major V of a minor-type key; its third is the leading tone, a semitone under the tonic",
+   "requires": [
+    "chord",
+    "leadingInterval",
+    "leadingTone",
+    "numeral",
+    "position",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.chromatic-mediant.01",
+   "kind": "what",
+   "variant": "chromatic-mediant",
+   "text": "{Chord} is {numeral}, a chromatic mediant: its root is {rootInterval} from {tonicNote}, with {outsideNotes} outside the key.",
+   "asserts": "the chord's root lies the stated distance from the tonic and the chord is outside the key",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "rootInterval",
+    "tonicNote"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: A9 directed named interval + subtype policy; routed to outside-key meanwhile"
+  },
+  {
+   "id": "what.chromatic-mediant.02",
+   "kind": "what",
+   "variant": "chromatic-mediant",
+   "text": "{Chord}, {position}, sits with its root {rootInterval} from {tonicNote}, and brings {outsideNotes} in from outside the key.",
+   "asserts": "the chord's root lies the stated distance from the tonic and the chord is outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes",
+    "position",
+    "rootInterval",
+    "tonicNote"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: A9 directed named interval + subtype policy; routed to outside-key meanwhile"
+  },
+  {
+   "id": "what.chromatic-mediant.03",
+   "kind": "what",
+   "variant": "chromatic-mediant",
+   "text": "{Position} is {chord} ({numeral}), a chromatic mediant, with {outsideNotes} from outside the key.",
+   "asserts": "the chord's root lies the stated distance from the tonic and the chord is outside the key",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: A9 directed named interval + subtype policy; routed to outside-key meanwhile"
+  },
+  {
+   "id": "what.outside-key.01",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord}, {position}, brings in {outsideNotes} from outside the key.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes",
+    "position"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.outside-key.02",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Position} is {chord} ({numeral}), with {outsideNotes} outside the key.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes",
+    "position"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.outside-key.03",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord} ({numeral}) has {outsideNotes}, which the key does not.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "numeral",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.outside-key.04",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Position} is {chord}, with {outsideNotes} from outside the key.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes",
+    "position"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.outside-key.05",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord} brings {outsideNotes} in from outside the key.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.outside-key.06",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord} has {outsideNotes}, which the key does not.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.outside-key.07",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord} steps outside the key with {outsideNotes}.",
+   "asserts": "the chord contains the named notes, which are outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.*.fallback",
+   "kind": "what",
+   "variant": "*",
+   "text": "{Chord} has {outsideNotes} from outside the key.",
+   "asserts": "the chord has the named notes, outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "fallback": true,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "what.move:four-chord-loop.01",
+   "kind": "what",
+   "variant": "move:four-chord-loop",
+   "text": "The loop is {loop}: {loopCount} chords going round.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "loop",
+    "loopCount"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:four-chord-loop.02",
+   "kind": "what",
+   "variant": "move:four-chord-loop",
+   "text": "{Section} goes round {loop}, {loopCount} chords on repeat.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "loop",
+    "loopCount",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:four-chord-loop.03",
+   "kind": "what",
+   "variant": "move:four-chord-loop",
+   "text": "{Section} is {loop}, over and over: {loopCount} chords, all in the key.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "allDiatonic",
+    "loop",
+    "loopCount",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:three-chords.01",
+   "kind": "what",
+   "variant": "move:three-chords",
+   "text": "{Chord} ({numeral}) is one of the chords {section} is built from: I, IV and V.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "what.move:three-chords.02",
+   "kind": "what",
+   "variant": "move:three-chords",
+   "text": "{Section} is built from I, IV and V, and {chord} is its {numeral}.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: \"G is its I\" once the run carries its gloss",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "what.move:relative-minor.01",
+   "kind": "what",
+   "variant": "move:relative-minor",
+   "text": "{Section} leans on {chord}, the {numeral}.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:relative-minor.02",
+   "kind": "what",
+   "variant": "move:relative-minor",
+   "text": "{Chord} is the {numeral}, and {section} spends its time there.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:two-five-one.01",
+   "kind": "what",
+   "variant": "move:two-five-one",
+   "text": "{Run} make a ii, V, I.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "run"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "what.move:two-five-one.02",
+   "kind": "what",
+   "variant": "move:two-five-one",
+   "text": "The ii, V, I in {section} is {run}.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "run",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: reads badly once the run carries its gloss",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "what.move:amen-ending.01",
+   "kind": "what",
+   "variant": "move:amen-ending",
+   "text": "The phrase closes {prev} to {chord} ({prevNumeral} to {numeral}): the plagal close.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "what.move:amen-ending.02",
+   "kind": "what",
+   "variant": "move:amen-ending",
+   "text": "{Chord} is reached from {prev} ({prevNumeral} to {numeral}), the plagal close.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "what.move:deceptive-cadence.01",
+   "kind": "what",
+   "variant": "move:deceptive-cadence",
+   "text": "{Chord} arrives where the tonic was due.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:deceptive-cadence.02",
+   "kind": "what",
+   "variant": "move:deceptive-cadence",
+   "text": "{Position} is {chord}, standing in for I at the cadence.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: the tonic may be i"
+  },
+  {
+   "id": "what.move:key-lift.01",
+   "kind": "what",
+   "variant": "move:key-lift",
+   "text": "{Position} is where the loop starts again higher up, on {chord}.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "what.move:key-lift.02",
+   "kind": "what",
+   "variant": "move:key-lift",
+   "text": "{Chord} starts the loop again in its new place.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:borrowed-iv.01",
+   "kind": "what",
+   "variant": "move:borrowed-iv",
+   "text": "{Chord} is the minor iv, which can be read as borrowed from the parallel minor.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:borrowed-iv.02",
+   "kind": "what",
+   "variant": "move:borrowed-iv",
+   "text": "{Position} is {chord}, the minor iv.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: review H"
+  },
+  {
+   "id": "what.move:flat-seven.01",
+   "kind": "what",
+   "variant": "move:flat-seven",
+   "text": "{Chord} is the ♭VII.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:flat-seven.02",
+   "kind": "what",
+   "variant": "move:flat-seven",
+   "text": "{Position} is {chord}, the ♭VII.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: review H"
+  },
+  {
+   "id": "what.move:secondary-dominant.01",
+   "kind": "what",
+   "variant": "move:secondary-dominant",
+   "text": "{Chord} is read as {numeral}, pointing at {targetChord}.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.move:secondary-dominant.02",
+   "kind": "what",
+   "variant": "move:secondary-dominant",
+   "text": "{Position} is {chord}, {numeral}.",
+   "asserts": "the engine detected this move at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "position"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "hold": true,
+   "review": "held: review H"
+  },
+  {
+   "id": "reading.lean-elsewhere.01",
+   "kind": "reading",
+   "variant": "lean-elsewhere",
+   "text": "{Chord} can be read as {reading1} or as {reading2}; either way its {leanTone} leans toward {leanTo}, and the chord that follows is {next}, not {targetChord}.",
+   "asserts": "two accepted readings of the chord; its leaning tone points at a chord that does not follow",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "next",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.lean-elsewhere.02",
+   "kind": "reading",
+   "variant": "lean-elsewhere",
+   "text": "Read {chord} as {reading1} or {reading2}: its {leanTone} points at {leanTo}, and {next} comes where {targetChord} would.",
+   "asserts": "two accepted readings of the chord; its leaning tone points at a chord that does not follow",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "next",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.lean-resolves.01",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "{Chord} can be read as {reading1} or as {reading2}; its {leanTone} leans toward {leanTo}, and {targetChord} follows.",
+   "asserts": "two accepted readings of the chord; its leaning tone points at a chord that does follow",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.lean-resolves.02",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "Read {chord} as {reading1} or {reading2}: its {leanTone} goes {leanDirection} {leanInterval} to {leanTo} when {targetChord} arrives.",
+   "asserts": "two accepted readings of the chord; its leaning tone points at a chord that does follow",
+   "requires": [
+    "chord",
+    "leanDirection",
+    "leanInterval",
+    "leanTo",
+    "leanTone",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.two.01",
+   "kind": "reading",
+   "variant": "two",
+   "text": "{Chord} reads either way, as {reading1} or as {reading2}.",
+   "asserts": "two accepted readings of the chord",
+   "requires": [
+    "chord",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.two.02",
+   "kind": "reading",
+   "variant": "two",
+   "text": "{Chord} can be heard as {reading1} or as {reading2}.",
+   "asserts": "two accepted readings of the chord",
+   "requires": [
+    "chord",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.two.03",
+   "kind": "reading",
+   "variant": "two",
+   "text": "{Position} is {chord}, which is {reading1} on one reading and {reading2} on another.",
+   "asserts": "two accepted readings of the chord",
+   "requires": [
+    "chord",
+    "position",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "reading.*.fallback",
+   "kind": "reading",
+   "variant": "*",
+   "text": "{Chord} reads as {reading1} or as {reading2}.",
+   "asserts": "two accepted readings of the chord",
+   "requires": [
+    "chord",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "fallback": true,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "position.cadence:perfect.01",
+   "kind": "position",
+   "variant": "cadence:perfect",
+   "text": "The phrase closes on {chord} by way of {prev}, {prevNumeral} to {numeral}.",
+   "asserts": "the phrase ends with a perfect cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "position.cadence:perfect.02",
+   "kind": "position",
+   "variant": "cadence:perfect",
+   "text": "{Position} is {chord}, reached from {prev}: {prevNumeral} to {numeral}.",
+   "asserts": "the phrase ends with a perfect cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "position",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "position.cadence:perfect.03",
+   "kind": "position",
+   "variant": "cadence:perfect",
+   "text": "The phrase closes {prevNumeral} to {numeral}, {prev} to {chord}.",
+   "asserts": "the phrase ends with a perfect cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "position.cadence:plagal.01",
+   "kind": "position",
+   "variant": "cadence:plagal",
+   "text": "The phrase closes {prevNumeral} to {numeral}, {prev} to {chord}, the plagal way.",
+   "asserts": "the phrase ends with a plagal cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "position.cadence:plagal.02",
+   "kind": "position",
+   "variant": "cadence:plagal",
+   "text": "{Position} is {chord}, reached from {prev}: {prevNumeral} to {numeral}, the plagal close.",
+   "asserts": "the phrase ends with a plagal cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "position",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "position.cadence:deceptive.01",
+   "kind": "position",
+   "variant": "cadence:deceptive",
+   "text": "{Prev} sets up the tonic and {chord} arrives instead, {prevNumeral} to {numeral}.",
+   "asserts": "the phrase ends with a deceptive cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "position.cadence:deceptive.02",
+   "kind": "position",
+   "variant": "cadence:deceptive",
+   "text": "{Position} is {chord} where the tonic was due: {prevNumeral} to {numeral}.",
+   "asserts": "the phrase ends with a deceptive cadence at this chord",
+   "requires": [
+    "chord",
+    "numeral",
+    "position",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held: until the engine's phrase-boundary definition is written; 'perfect' = V→I from symbols, not a PAC",
+   "hold": true
+  },
+  {
+   "id": "opinion.unresolved-dominant.01",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{Chord} points at {targetChord} and the song goes to {next} instead.",
+   "asserts": "the chord points at a target that does not follow",
+   "requires": [
+    "chord",
+    "next",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "unresolved-dominant",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.unresolved-dominant.02",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{TargetChord} doesn't follow here; {next} does.",
+   "asserts": "the chord points at a target that does not follow",
+   "requires": [
+    "next",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "unresolved-dominant",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.unresolved-dominant.03",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "The pull of {chord} toward {targetChord} goes unanswered, and {next} takes its place.",
+   "asserts": "the chord points at a target that does not follow",
+   "requires": [
+    "chord",
+    "next",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "unresolved-dominant",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.whole-tone-slide.01",
+   "kind": "opinion",
+   "variant": "whole-tone-slide",
+   "text": "The roots slide {direction} {interval}, {chord} to {next}, and both chords bring in a note from outside the key.",
+   "asserts": "two outside chords in a row with roots a whole tone apart",
+   "requires": [
+    "chord",
+    "direction",
+    "interval",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "whole-tone-slide",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.whole-tone-slide.02",
+   "kind": "opinion",
+   "variant": "whole-tone-slide",
+   "text": "{Chord} to {next}: roots {direction} {interval}, neither chord fully in the key.",
+   "asserts": "two outside chords in a row with roots a whole tone apart",
+   "requires": [
+    "chord",
+    "direction",
+    "interval",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "whole-tone-slide",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.chorus-avoids-tonic.01",
+   "kind": "opinion",
+   "variant": "chorus-avoids-tonic",
+   "text": "{Section} never lands on the {tonic} chord.",
+   "asserts": "the chorus never plays the tonic chord",
+   "requires": [
+    "section",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "chorus-avoids-tonic",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.chorus-avoids-tonic.02",
+   "kind": "opinion",
+   "variant": "chorus-avoids-tonic",
+   "text": "{Section} stays off the {tonic} chord the whole way through.",
+   "asserts": "the chorus never plays the tonic chord",
+   "requires": [
+    "section",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "chorus-avoids-tonic",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "opinion.borrowed-at-phrase-end.01",
+   "kind": "opinion",
+   "variant": "borrowed-at-phrase-end",
+   "text": "The line ends on {chord}, the borrowed chord.",
+   "asserts": "a borrowed chord ends a line",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "borrowed-at-phrase-end",
+   "review": "held: until the engine defines a line end (chart row ≠ phrase)",
+   "hold": true
+  },
+  {
+   "id": "opinion.borrowed-at-phrase-end.02",
+   "kind": "opinion",
+   "variant": "borrowed-at-phrase-end",
+   "text": "{Chord} closes the line, and it's the borrowed one.",
+   "asserts": "a borrowed chord ends a line",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "borrowed-at-phrase-end",
+   "review": "held: until the engine defines a line end; also requires a single borrowed chord in the line",
+   "hold": true
+  },
+  {
+   "id": "opinion.all-diatonic-loop.01",
+   "kind": "opinion",
+   "variant": "all-diatonic-loop",
+   "text": "No chord in {section} leaves the key: {loop}, round again.",
+   "asserts": "the section is one loop of chords all in the key",
+   "requires": [
+    "loop",
+    "section"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "all-diatonic-loop",
+   "review": "held in phase 85b: item 12, a second diatonic sentence in the section",
+   "hold": true
+  },
+  {
+   "id": "opinion.all-diatonic-loop.02",
+   "kind": "opinion",
+   "variant": "all-diatonic-loop",
+   "text": "{Section} goes round {loop} and keeps to the key.",
+   "asserts": "the section is one loop of chords all in the key",
+   "requires": [
+    "loop",
+    "section"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "factKey": "all-diatonic-loop",
+   "review": "held in phase 85b: item 12, a second diatonic sentence in the section",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.01",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "Every chord in {section} is from the key: {chordList}.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.02",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "{Section} keeps to the key's chords: {chordList}.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.03",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "{Section} is {chordList}, every chord from the key.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "chordList",
+    "section",
+    "several"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.04",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "{Section} takes all its chords from the key.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 12, one diatonic sentence per section, the one listing its chords",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.05",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "{Section} is {distinctCount} chords, every one from the key.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "distinctCount",
+    "section",
+    "several"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 12, one diatonic sentence per section, the one listing its chords",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.fallback",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "Every chord in {section} is from the key: {chordList}.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "fallback": true,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "diatonic.chord.01",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Chord} is the {numeral}, inside the key.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "numeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.02",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Chord} ({numeral}) is one of {key}'s own chords.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "key",
+    "numeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.03",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Chord} is {key}'s {numeral}, nothing borrowed.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "key",
+    "numeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.04",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Position} is {chord}, the {numeral} of the key.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "numeral",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.05",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Position} is {chord}, the key's own {numeral}.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "numeral",
+    "position"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 1, positional frame",
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.06",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Chord} sits inside {key} as its {numeral}.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "key",
+    "numeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.fallback",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Chord} is the {numeral} of the key.",
+   "asserts": "the chord is one of the key's own",
+   "requires": [
+    "chord",
+    "numeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "fallback": true,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "diatonic.repeat.01",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "{Section} repeats the chords of {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, and every chord is in the key",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread",
+   "reuse": true
+  },
+  {
+   "id": "diatonic.repeat.02",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "{Section} repeats the chord sequence from {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, and every chord is in the key",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "diatonic.repeat.03",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "{Section} repeats the chords from {source}, {loop}, all inside the key.",
+   "asserts": "the section plays another section's chords again, and every chord is in the key",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "diatonic.repeat.fallback",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "{Section} repeats {source}'s chords, inside {key}.",
+   "asserts": "the section plays another section's chords again, and every chord is in the key",
+   "requires": [
+    "key",
+    "section",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "fallback": true,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "repeat.same.01",
+   "kind": "repeat",
+   "variant": "same",
+   "text": "{Section} repeats the chords of {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, in order",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "phase 85b proofread",
+   "reuse": true
+  },
+  {
+   "id": "repeat.same.02",
+   "kind": "repeat",
+   "variant": "same",
+   "text": "{Section} repeats the chord sequence from {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, in order",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "repeat.same.03",
+   "kind": "repeat",
+   "variant": "same",
+   "text": "Harmonically, {section} repeats {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, in order",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "repeat.same.04",
+   "kind": "repeat",
+   "variant": "same",
+   "text": "{Section} goes back to the chords of {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, in order",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "repeat.transposed-up.01",
+   "kind": "repeat",
+   "variant": "transposed-up",
+   "text": "{Section} plays {source}'s chords again, moved {direction} {interval}.",
+   "asserts": "the section plays another section's chords moved up by the stated distance",
+   "requires": [
+    "direction",
+    "interval",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: items 4 and 5, a lift names the chords it moves",
+   "hold": true
+  },
+  {
+   "id": "repeat.transposed-up.02",
+   "kind": "repeat",
+   "variant": "transposed-up",
+   "text": "{Section} takes {source}'s chords and lifts them {interval}.",
+   "asserts": "the section plays another section's chords moved up by the stated distance",
+   "requires": [
+    "interval",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: items 4 and 5, a lift names the chords it moves",
+   "hold": true
+  },
+  {
+   "id": "repeat.transposed-down.01",
+   "kind": "repeat",
+   "variant": "transposed-down",
+   "text": "{Section} plays {source}'s chords again, moved {direction} {interval}.",
+   "asserts": "the section plays another section's chords moved down by the stated distance",
+   "requires": [
+    "direction",
+    "interval",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: items 4 and 5, a lift names the chords it moves",
+   "hold": true
+  },
+  {
+   "id": "repeat.*.fallback",
+   "kind": "repeat",
+   "variant": "*",
+   "text": "{Section} repeats {source}'s chords, {loop}.",
+   "asserts": "the section repeats another section's chords",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "fallback": true,
+   "hold": true,
+   "review": "held: route by subtype: exact-repeat wording must not receive transposed repeats"
+  },
+  {
+   "id": "what.rollup.01",
+   "kind": "what",
+   "variant": "rollup",
+   "text": "{Chords} are all outside the key.",
+   "asserts": "each named chord has at least one note outside the key",
+   "requires": [
+    "chords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "hold lifted: rollup only runs with two or more chords"
+  },
+  {
+   "id": "what.rollup.02",
+   "kind": "what",
+   "variant": "rollup",
+   "text": "{Chords}: every one of them from outside the key.",
+   "asserts": "each named chord has at least one note outside the key",
+   "requires": [
+    "chords",
+    "several"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "accepted"
+  },
+  {
+   "id": "what.rollup.03",
+   "kind": "what",
+   "variant": "rollup",
+   "text": "{Chords} all come from outside the key.",
+   "asserts": "each named chord has at least one note outside the key",
+   "requires": [
+    "chords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "hold lifted: rollup only runs with two or more chords"
+  },
+  {
+   "id": "what.rollup.fallback",
+   "kind": "what",
+   "variant": "rollup",
+   "text": "Outside the key: {chords}.",
+   "asserts": "each named chord has at least one note outside the key",
+   "requires": [
+    "chords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "fallback": true,
+   "review": "accepted"
+  },
+  {
+   "id": "motion.up.d06",
+   "kind": "motion",
+   "variant": "up",
+   "text": "Over the change from {chord} to {next}, {from} rises {interval} and lands on {to}.",
+   "asserts": "The chord tone {from} in {chord} is replaced by {to} in {next}, a move {direction} by {interval}.",
+   "requires": [
+    "chord",
+    "next",
+    "from",
+    "interval",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.two.d04",
+   "kind": "reading",
+   "variant": "two",
+   "text": "{Chord} can be read as {reading1} or {reading2}; {next} follows.",
+   "asserts": "The chord in the section supports both readings, and the chord after it does not decide between them.",
+   "requires": [
+    "chord",
+    "next",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "open.count.d10",
+   "kind": "open",
+   "variant": "count",
+   "text": "Count {section}'s chords and you get {distinctCount}; count the ones outside the key and you get {outsideCount}.",
+   "asserts": "Two counts for the section: all chords, and those outside the key.",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "reading.lean-resolves.d03",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "{Chord} is readable as {reading1} or as {reading2}; either way its {leanTone} goes to {leanTo} when {targetChord} comes.",
+   "asserts": "the chord has two accepted readings and its tone resolves to the next chord's tone",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.lean-resolves.d04",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "Call {chord} {reading1} or {reading2}: its {leanTone} heads for {leanTo}, and {next} is where it lands.",
+   "asserts": "either reading leads the same tone to the stated target",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "next",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "redrafted per review"
+  },
+  {
+   "id": "reading.lean-resolves.d07",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "{changedFrom} becomes {changedNotes} here, {changedVerb} on {chord}; read it as {reading1} or as {reading2} and the song goes to {targetChord} either way.",
+   "asserts": "the changed tone supports either reading and the progression continues to the target",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "changedVerb",
+    "chord",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "hold": true,
+   "review": "held: needs the changed-note fields on reading slots"
+  },
+  {
+   "id": "reading.lean-resolves.d08",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "{Chord}'s {leanTone} leans toward {leanTo}, whether you read it as {reading1} or {reading2}, and {targetChord} gives it that.",
+   "asserts": "two readings fit at that position and the tone resolves in the next chord",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "redrafted per review"
+  },
+  {
+   "id": "opinion.unresolved-dominant.d04",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{Chord} leans toward {targetChord}, and the song turns to {next} instead.",
+   "asserts": "{chord} sounds as if it is heading for {targetChord}, but the next chord is {next}.",
+   "requires": [
+    "chord",
+    "targetChord",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "factKey": "unresolved-dominant",
+   "review": "accepted"
+  },
+  {
+   "id": "opinion.unresolved-dominant.d06",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{Chord} asks for {targetChord} and gets {next}.",
+   "asserts": "{chord} invites {targetChord}; {next} follows it.",
+   "requires": [
+    "chord",
+    "targetChord",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "factKey": "unresolved-dominant",
+   "review": "accepted"
+  },
+  {
+   "id": "opinion.unresolved-dominant.d07",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "The song sidesteps {targetChord}: after {chord} it lands on {next}.",
+   "asserts": "{targetChord} is the expected destination of {chord} and the song avoids it for {next}.",
+   "requires": [
+    "targetChord",
+    "chord",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "factKey": "unresolved-dominant",
+   "review": "accepted"
+  },
+  {
+   "id": "opinion.unresolved-dominant.d10",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{Chord} is left pointing at {targetChord} while {next} carries on.",
+   "asserts": "The pull from {chord} to {targetChord} is not followed; the song continues on {next}.",
+   "requires": [
+    "chord",
+    "targetChord",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "factKey": "unresolved-dominant",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.repeat.d06",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "{Section} runs the same chord sequence as {source}, {loop}, every one of them in the key.",
+   "asserts": "The section uses the same chords as the source section, all diatonic to the key.",
+   "requires": [
+    "loop",
+    "section",
+    "several",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "diatonic.repeat.d07",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "The loop from {source}, {loop}, comes round again in {section}, still inside {key}.",
+   "asserts": "The source section's loop returns in this section and stays within the key.",
+   "requires": [
+    "source",
+    "loop",
+    "section",
+    "key"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "diatonic.repeat.d10",
+   "kind": "diatonic",
+   "variant": "repeat",
+   "text": "{Section} goes round {source}'s loop again, {loop}, without a chord from outside the key.",
+   "asserts": "The section replays the source loop with no chord outside the key.",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.d11",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "As {numeral}, {chord} trades {changedFrom} for {changedNotes}, which is what puts it in {source} and not the key.",
+   "asserts": "The changed notes replace the key's own notes and identify the source.",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "numeral",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.d12",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "Where the key has {changedFrom}, {chord} has {changedNotes}, and the song goes on to {next} from there.",
+   "asserts": "The chord differs from the key's own chord by the changed notes and is followed by the next chord.",
+   "requires": [
+    "changedFrom",
+    "chord",
+    "changedNotes",
+    "next"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+   "hold": true,
+   "review": "held: needs next"
+  },
+  {
+   "id": "opinion.path-carries-section.01",
+   "kind": "opinion",
+   "variant": "path-carries-section",
+   "text": "{DistinctCount} chords, and one note doing the work.",
+   "asserts": "a single chord-tone path runs through at least half the section's chords (four at least)",
+   "requires": [
+    "distinctCount"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held in phase 85b: item 16, no closer",
+   "factKey": "path-carries-section",
+   "hold": true
+  },
+  {
+   "id": "what.secondary-dominant.d05",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} reads as {numeral}, and its {leanTone} moves {leanDirection} {leanInterval} to {leanTo} as {targetChord} arrives.",
+   "asserts": "the chord reads as V of the target, which follows; its third moves by the stated step onto the target's root",
+   "requires": [
+    "chord",
+    "leanDirection",
+    "leanInterval",
+    "leanTo",
+    "leanTone",
+    "numeral",
+    "targetChord",
+    "targetFollows"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "repeat.same.fallback",
+   "kind": "repeat",
+   "variant": "same",
+   "text": "{Section} repeats the chords from {source}: {loop}.",
+   "asserts": "the section plays another section's chords again, in order",
+   "requires": [
+    "loop",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one repeat frame",
+   "fallback": true,
+   "hold": true
+  },
+  {
+   "id": "repeat.transposed-up.fallback",
+   "kind": "repeat",
+   "variant": "transposed-up",
+   "text": "{Section} plays {source}'s chords again, moved {direction} {interval}.",
+   "asserts": "the section plays another section's chords moved up by the stated distance",
+   "requires": [
+    "direction",
+    "interval",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: items 4 and 5, a lift names the chords it moves",
+   "fallback": true,
+   "hold": true
+  },
+  {
+   "id": "repeat.transposed-down.fallback",
+   "kind": "repeat",
+   "variant": "transposed-down",
+   "text": "{Section} plays {source}'s chords again, moved {direction} {interval}.",
+   "asserts": "the section plays another section's chords moved down by the stated distance",
+   "requires": [
+    "direction",
+    "interval",
+    "section",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: items 4 and 5, a lift names the chords it moves",
+   "fallback": true,
+   "hold": true
+  },
+  {
+   "id": "open.count.n01",
+   "kind": "open",
+   "variant": "count",
+   "text": "{DistinctCount} chords in {section}, and {outsideCount} of them from outside the key: {outsideDetail}.",
+   "asserts": "distinct chords in the section, how many are outside the key, and each outside chord's notes and the notes it brings",
+   "requires": [
+    "distinctCount",
+    "outsideCount",
+    "outsideDetail",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "held in phase 85b: item 14, a section never opens with its chord count",
+   "hold": true
+  },
+  {
+   "id": "open.count.n02",
+   "kind": "open",
+   "variant": "count",
+   "text": "In {section}, {outsideDetail}.",
+   "asserts": "each outside chord's notes and the notes it brings from outside the key",
+   "requires": [
+    "outsideDetail",
+    "section"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "what.modal-interchange.n01",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} ({numeral}) fits {source} ({sourceNotes}), not the key: the key's own chord on that root is {keyChord} ({keyChordTones}), and the difference is {changedNotes}.",
+   "asserts": "every note is in the named parallel scale; the key's own triad on the root differs by the named notes",
+   "requires": [
+    "changedNotes",
+    "chord",
+    "keyChord",
+    "keyChordTones",
+    "numeral",
+    "source",
+    "sourceNotes"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "what.modal-interchange.n02",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} ({tones}) can be read as borrowed from {source}: where the key's own {keyChord} has {changedFrom}, it has {changedNotes}.",
+   "asserts": "the chord's notes; it reads as borrowed from the named parallel scale, and differs from the key's own triad on its root by the named notes",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "keyChord",
+    "source",
+    "tones"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "reading.lean-elsewhere.n01",
+   "kind": "reading",
+   "variant": "lean-elsewhere",
+   "text": "Read {chord} as {reading1} or as {reading2}: its {leanTone} sits {leanInterval} {leanSide} {leanTo} and points at it, but {next} ({nextTones}) comes instead of {targetChord} ({targetTones}).",
+   "asserts": "two readings; the leaning tone is the stated step from its target; the chord that follows is not the target",
+   "requires": [
+    "chord",
+    "leanInterval",
+    "leanSide",
+    "leanTo",
+    "leanTone",
+    "next",
+    "nextTones",
+    "reading1",
+    "reading2",
+    "targetChord",
+    "targetTones"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new in en-4 (owner's Creep example / review)"
+  },
+  {
+   "id": "reading.lean-elsewhere.n02",
+   "kind": "reading",
+   "variant": "lean-elsewhere",
+   "text": "{Chord} ({tones}) can be read as {reading1} or as {reading2}; its {leanTone} is {leanInterval} {leanSide} {leanTo}, and {next} arrives where {targetChord} would.",
+   "asserts": "two readings; the leaning tone is the stated step from its target; the chord that follows is not the target",
+   "requires": [
+    "chord",
+    "leanInterval",
+    "leanSide",
+    "leanTo",
+    "leanTone",
+    "next",
+    "reading1",
+    "reading2",
+    "targetChord",
+    "tones"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new in en-4 (owner's Creep example / review)"
+  },
+  {
+   "id": "motion.down.n01",
+   "kind": "motion",
+   "variant": "down",
+   "text": "Between {chord} and {next}, {from} goes {direction} {interval} to {to}, the smallest step there is, onto the home chord.",
+   "asserts": "a tone moves a semitone onto a tone of the tonic chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "homeStep",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "motion.up.n01",
+   "kind": "motion",
+   "variant": "up",
+   "text": "Between {chord} and {next}, {from} goes {direction} {interval} to {to}, the smallest step there is, onto the home chord.",
+   "asserts": "a tone moves a semitone onto a tone of the tonic chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "homeStep",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread"
+  },
+  {
+   "id": "path.closed.n01",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Follow one chord tone chord to chord: {path}; {riseFall}. It is spelled {sharp} on the way up, toward {sharpTo}, and {flat} on the way down, toward {flatTo}, here: the same pitch, pointed each way.",
+   "asserts": "a chord-tone path that closes; its step totals; one pitch spelled sharp where the next step rises and flat where it falls",
+   "requires": [
+    "enharmonicPair",
+    "flat",
+    "flatTo",
+    "path",
+    "riseFall",
+    "sharp",
+    "sharpTo"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread",
+   "reuse": true
+  },
+  {
+   "id": "path.closed.n02",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Follow a voice through the chord tones and it comes back to {startNote}: {path}, {riseFall}.",
+   "asserts": "a chord-tone path that closes, with its step totals",
+   "requires": [
+    "path",
+    "riseFall",
+    "startNote"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held in phase 85b: item 15, one path intro",
+   "hold": true
+  },
+  {
+   "id": "path.open.n01",
+   "kind": "path",
+   "variant": "open",
+   "text": "Follow one chord tone chord to chord: {path}; {riseFall}.",
+   "asserts": "a chord-tone path with its step totals",
+   "requires": [
+    "path",
+    "riseFall"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "phase 85b proofread",
+   "reuse": true
+  },
+  {
+   "id": "opinion.unresolved-dominant.n01",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{Next} takes the place {targetChord} was set up for: it keeps {shared} of {targetChord}, so it lands as a near-miss rather than a wrong turn, and {afterNext} then lowers the {lowered} that {next} kept.",
+   "asserts": "the arriving chord shares two or more notes with the target, and the chord after it lowers one of them",
+   "requires": [
+    "afterNext",
+    "lowered",
+    "nearMiss",
+    "next",
+    "shared",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new in en-4 (owner's Creep example / review)",
+   "factKey": "unresolved-dominant"
+  },
+  {
+   "id": "opinion.unresolved-dominant.n02",
+   "kind": "opinion",
+   "variant": "unresolved-dominant",
+   "text": "{Next} comes where {targetChord} was due, and it keeps {shared} of it: a near-miss rather than a wrong turn.",
+   "asserts": "the arriving chord shares two or more notes with the target",
+   "requires": [
+    "nearMiss",
+    "next",
+    "shared",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new in en-4 (owner's Creep example / review)",
+   "factKey": "unresolved-dominant"
+  },
+  {
+   "id": "what.outside-key.n01",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord} ({tones}) brings in {outsideNotes} from outside the key.",
+   "asserts": "the chord's notes, and which of them are outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes",
+    "tones"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new in en-4 (owner's Creep example / review)"
+  },
+  {
+   "id": "what.secondary-dominant.n01",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} ({tones}) reads as {numeral}: the dominant of {targetChord} ({targetTones}), the chord that sets up {targetChord}.",
+   "asserts": "the chord reads as V of the target; its notes and the target's",
+   "requires": [
+    "chord",
+    "numeral",
+    "targetChord",
+    "targetTones",
+    "tones"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.named.01",
+   "kind": "diatonic",
+   "variant": "named",
+   "text": "{Section} is {chordList}, every chord from the key.",
+   "asserts": "the section's chords, all in the key (a detected move whose predicate failed)",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.named.02",
+   "kind": "diatonic",
+   "variant": "named",
+   "text": "Every chord in {section} is from the key: {chordList}.",
+   "asserts": "the section's chords, all in the key (a detected move whose predicate failed)",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.named.03",
+   "kind": "diatonic",
+   "variant": "named",
+   "text": "{Section} keeps to the key's chords: {chordList}.",
+   "asserts": "the section's chords, all in the key (a detected move whose predicate failed)",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "hold": true
+  },
+  {
+   "id": "diatonic.named.fallback",
+   "kind": "diatonic",
+   "variant": "named",
+   "text": "Every chord in {section} is from the key: {chordList}.",
+   "asserts": "the section's chords, all in the key",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "fallback": true,
+   "review": "new in en-4"
+  },
+  {
+   "id": "path.closed.p01",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Follow one chord tone chord to chord: {path}.",
+   "asserts": "a chord-tone path that comes back where it started",
+   "requires": [
+    "path"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "path.closed.p02",
+   "kind": "path",
+   "variant": "closed",
+   "text": "Follow one chord tone chord to chord: {path}; {riseFall}.",
+   "asserts": "a chord-tone path that closes, and its step totals",
+   "requires": [
+    "path",
+    "riseFall"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "repeat.many.01",
+   "kind": "repeat",
+   "variant": "many",
+   "text": "{Sections} repeat the chords of {source}: {loop}.",
+   "asserts": "several sections play another section's chords again, in order",
+   "requires": [
+    "loop",
+    "sections",
+    "source"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "diatonic.repeat-many.01",
+   "kind": "diatonic",
+   "variant": "repeat-many",
+   "text": "{Sections} repeat the chords of {source}: {loop}.",
+   "asserts": "several sections play another section's chords again, all in the key",
+   "requires": [
+    "loop",
+    "sections",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "repeat.transposed-up.p01",
+   "kind": "repeat",
+   "variant": "transposed-up",
+   "text": "{Section} lifts {source}'s {sourceChords} {interval}, to {lifted}.",
+   "asserts": "a section plays an earlier one's chords moved up",
+   "requires": [
+    "interval",
+    "lifted",
+    "section",
+    "source",
+    "sourceChords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "repeat.transposed-up.p02",
+   "kind": "repeat",
+   "variant": "transposed-up",
+   "text": "{Section} lifts {source}'s {sourceChords} {interval}, to {lifted}, all outside the key.",
+   "asserts": "a section plays an earlier one's chords moved up, every one outside the key",
+   "requires": [
+    "interval",
+    "liftOutside",
+    "lifted",
+    "section",
+    "source",
+    "sourceChords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "repeat.transposed-down.p01",
+   "kind": "repeat",
+   "variant": "transposed-down",
+   "text": "{Section} moves {source}'s {sourceChords} down {interval}, to {lifted}.",
+   "asserts": "a section plays an earlier one's chords moved down",
+   "requires": [
+    "interval",
+    "lifted",
+    "section",
+    "source",
+    "sourceChords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "repeat.transposed-down.p02",
+   "kind": "repeat",
+   "variant": "transposed-down",
+   "text": "{Section} moves {source}'s {sourceChords} down {interval}, to {lifted}, all outside the key.",
+   "asserts": "a section plays an earlier one's chords moved down, every one outside the key",
+   "requires": [
+    "interval",
+    "liftOutside",
+    "lifted",
+    "section",
+    "source",
+    "sourceChords"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new in phase 85b",
+   "reuse": true
+  },
+  {
+   "id": "what.minor-dominant.j01",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "{Chord} is the minor key bending its own rule: its own chord here would be {keyChord}, but {chord} raises {changedFrom} to {leadingTone}, {leadingInterval} under {tonic}, and that one note is why the return to {next} lands as home instead of drifting there.",
+   "asserts": "the chord is the raised v of a minor key, its third a semitone under the tonic, and the tonic follows",
+   "requires": [
+    "changedFrom",
+    "chord",
+    "homeNext",
+    "keyChord",
+    "leadingInterval",
+    "leadingTone",
+    "next",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: the owner asked for judgement, not a restatement of the chart",
+   "reuse": true
+  },
+  {
+   "id": "what.minor-dominant.j02",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "The key's own {keyChord} would make the step back to {next} a soft one; {chord} puts {leadingTone} {leadingInterval} under {tonic} and turns that step into a pull.",
+   "asserts": "the raised v, set against the key's own minor v, with the tonic following",
+   "requires": [
+    "chord",
+    "homeNext",
+    "keyChord",
+    "leadingInterval",
+    "leadingTone",
+    "next",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: the owner asked for judgement, not a restatement of the chart",
+   "reuse": true
+  },
+  {
+   "id": "what.minor-dominant.j03",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "{Chord} gives the minor key the pull it lacks: {leadingTone}, {leadingInterval} under {tonic}, all but forces the move into {next}.",
+   "asserts": "the raised v's leading tone, the tonic following",
+   "requires": [
+    "chord",
+    "homeNext",
+    "leadingInterval",
+    "leadingTone",
+    "next",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: the owner asked for judgement, not a restatement of the chart",
+   "reuse": true
+  },
+  {
+   "id": "what.minor-dominant.j04",
+   "kind": "what",
+   "variant": "minor-dominant",
+   "text": "{Chord} carries the key's strongest pull toward home, {leadingTone} {leadingInterval} under {tonic}, and the song spends it on {next} instead.",
+   "asserts": "the raised v's leading tone, and a chord other than the tonic following",
+   "requires": [
+    "awayNext",
+    "chord",
+    "leadingInterval",
+    "leadingTone",
+    "next",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: the owner asked for judgement, not a restatement of the chart",
+   "reuse": true
+  },
+  {
+   "id": "opinion.chromatic-slide.01",
+   "kind": "opinion",
+   "variant": "chromatic-slide",
+   "text": "{Chord}, {next}, {afterNext}: each root {interval} below the last, so the section slides into its home chord instead of being led there by a cadence.",
+   "asserts": "three chords whose roots fall a semitone at a time into the tonic",
+   "requires": [
+    "afterNext",
+    "chord",
+    "interval",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: the owner asked for judgement, not a restatement of the chart",
+   "factKey": "chromatic-slide",
+   "reuse": true
+  },
+  {
+   "id": "what.modal-interchange.j01",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} is the key's own {keyChord} with {changedFrom} lowered to {changedNotes}, a shade borrowed from {source}: the same root, a darker colour, and no change of key.",
+   "asserts": "a chord of the key with one note lowered, read as borrowed from the named parallel mode",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "darker",
+    "keyChord",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.modal-interchange.j02",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "Where the key expects {keyChord}, the song plays {chord}: {changedNotes} in place of {changedFrom} clouds the moment over, the way {source} would, without leaving home.",
+   "asserts": "a chord of the key with one note lowered, read as borrowed from the named parallel mode",
+   "requires": [
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "darker",
+    "keyChord",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.modal-interchange.j03",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} is the key's own {keyChord} with {changedFrom} raised to {changedNotes}, a lift borrowed from {source}: the same root, a brighter colour, and no change of key.",
+   "asserts": "a chord of the key with one note raised, read as borrowed from the named parallel mode",
+   "requires": [
+    "brighter",
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "keyChord",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.modal-interchange.j04",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "Where the key expects {keyChord}, the song plays {chord}: {changedNotes} in place of {changedFrom} lets light in, the way {source} would, without leaving home.",
+   "asserts": "a chord of the key with one note raised, read as borrowed from the named parallel mode",
+   "requires": [
+    "brighter",
+    "changedFrom",
+    "changedNotes",
+    "chord",
+    "keyChord",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.secondary-dominant.j01",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} lends {targetChord} the dominant's pull for a moment: its {leanTone} sits {leanInterval} under {leanTo}, so {targetChord} lands like a small homecoming of its own.",
+   "asserts": "a dominant of a degree of the key, its third resolving up a semitone to the target, which follows",
+   "requires": [
+    "chord",
+    "leanInterval",
+    "leanTo",
+    "leanTone",
+    "targetChord",
+    "targetFollows"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.secondary-dominant.j02",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} makes {targetChord} sound like a destination rather than the next chord in line: for a moment the song treats it as home.",
+   "asserts": "a dominant of a degree of the key, the target following",
+   "requires": [
+    "chord",
+    "targetChord",
+    "targetFollows"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.secondary-dominant.j03",
+   "kind": "what",
+   "variant": "secondary-dominant",
+   "text": "{Chord} leans toward {targetChord} as if to make it a brief home.",
+   "asserts": "a dominant of a degree of the key whose target does not follow",
+   "requires": [
+    "chord",
+    "targetAway",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.tritone-sub.j01",
+   "kind": "what",
+   "variant": "tritone-sub",
+   "text": "{Chord} does the dominant's job from an unexpected angle, a slipperier route into {next} than the obvious one.",
+   "asserts": "a tritone substitute for the dominant of the next chord",
+   "requires": [
+    "chord",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.outside-key.j01",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "{Chord} brings in {outsideNotes} from outside the key and stands out against every chord around it.",
+   "asserts": "the chord has notes outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.outside-key.j02",
+   "kind": "what",
+   "variant": "outside-key",
+   "text": "Nothing in the key explains {chord}: it brings {outsideNotes} from outside, and that strangeness is the colour it adds.",
+   "asserts": "the chord has notes outside the key",
+   "requires": [
+    "chord",
+    "outsideNotes"
+   ],
+   "certainty": "observed",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:four-chord-loop.j01",
+   "kind": "what",
+   "variant": "move:four-chord-loop",
+   "text": "{Section} rides {loop} round and round, {loopCount} chords with no beginning or end, so it feels like one long breath rather than a sentence that finishes.",
+   "asserts": "a four-chord loop going round the section",
+   "requires": [
+    "loop",
+    "loopCount",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:four-chord-loop.j02",
+   "kind": "what",
+   "variant": "move:four-chord-loop",
+   "text": "{Section} is {loop} on repeat: {loopCount} chords that hand over to each other without ever arriving, which is why the loop can carry the whole section.",
+   "asserts": "a four-chord loop going round the section",
+   "requires": [
+    "loop",
+    "loopCount",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:three-chords.j01",
+   "kind": "what",
+   "variant": "move:three-chords",
+   "text": "{Section} gets by on I, IV and V from start to finish ({chordList}), the oldest frame there is: plain on purpose, so nothing gets in the way.",
+   "asserts": "the section uses only the key's I, IV and V",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:relative-minor.j01",
+   "kind": "what",
+   "variant": "move:relative-minor",
+   "text": "{Section} keeps coming back to {chord}, the {numeral}: the key's darker twin, which gives a major song its shadow.",
+   "asserts": "the section dwells on vi",
+   "requires": [
+    "chord",
+    "numeral",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:two-five-one.j01",
+   "kind": "what",
+   "variant": "move:two-five-one",
+   "text": "{Run}: the ii, V, I, the best-worn path home there is, and {section} takes it.",
+   "asserts": "a ii, V, I run into the home chord",
+   "requires": [
+    "run",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true
+  },
+  {
+   "id": "what.move:amen-ending.j01",
+   "kind": "what",
+   "variant": "move:amen-ending",
+   "text": "{Prev} to {chord} ({prevNumeral} to {numeral}) is the gentle way home, the “amen” close: nothing pulling, a settling.",
+   "asserts": "a plagal close, IV to I",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true
+  },
+  {
+   "id": "what.move:amen-ending.j02",
+   "kind": "what",
+   "variant": "move:amen-ending",
+   "text": "{Section} comes home {prev} to {chord} ({prevNumeral} to {numeral}), the soft “amen” close rather than a dominant's push.",
+   "asserts": "a plagal close, IV to I, at a phrase end",
+   "requires": [
+    "chord",
+    "numeral",
+    "prev",
+    "prevNumeral",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true
+  },
+  {
+   "id": "what.move:deceptive-cadence.j01",
+   "kind": "what",
+   "variant": "move:deceptive-cadence",
+   "text": "{Chord} arrives where the tonic was due: the song promises home and swerves.",
+   "asserts": "a deceptive cadence, V to vi",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:key-lift.j01",
+   "kind": "what",
+   "variant": "move:key-lift",
+   "text": "{Chord} starts the loop again higher up, the oldest trick for lifting a last chorus.",
+   "asserts": "the loop restarts transposed up",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:borrowed-iv.j01",
+   "kind": "what",
+   "variant": "move:borrowed-iv",
+   "text": "{Chord} is the key's iv turned minor, borrowed from the parallel minor: the bittersweet chord, a moment of shade before home.",
+   "asserts": "a minor iv in a major key",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:flat-seven.j01",
+   "kind": "what",
+   "variant": "move:flat-seven",
+   "text": "{Chord} is the ♭VII, a borrowed chord that gets back home without a leading tone pulling: the sound of a lot of rock.",
+   "asserts": "a major chord on the lowered seventh",
+   "requires": [
+    "chord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.move:secondary-dominant.j01",
+   "kind": "what",
+   "variant": "move:secondary-dominant",
+   "text": "{Chord} points the song at {targetChord} as if it were home for a moment.",
+   "asserts": "a secondary dominant toward the target",
+   "requires": [
+    "chord",
+    "targetChord"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "reading.two.j01",
+   "kind": "reading",
+   "variant": "two",
+   "text": "{Chord} can be heard either way, as {reading1} or as {reading2}, and that doubt is part of its colour.",
+   "asserts": "the chord has two readings",
+   "requires": [
+    "chord",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "reading.two.j02",
+   "kind": "reading",
+   "variant": "two",
+   "text": "Heard as {reading1} or as {reading2}, {chord} keeps its options open until {next} arrives.",
+   "asserts": "the chord has two readings; the next chord is named",
+   "requires": [
+    "chord",
+    "next",
+    "reading1",
+    "reading2"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "reading.lean-resolves.j01",
+   "kind": "reading",
+   "variant": "lean-resolves",
+   "text": "Whether you hear {chord} as {reading1} or as {reading2}, its {leanTone} wants {leanTo}, and {targetChord} gives it exactly that.",
+   "asserts": "two readings, the leaning tone resolving as the target follows",
+   "requires": [
+    "chord",
+    "leanTo",
+    "leanTone",
+    "reading1",
+    "reading2",
+    "targetChord"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "opinion.whole-tone-slide.j01",
+   "kind": "opinion",
+   "variant": "whole-tone-slide",
+   "text": "{Chord} to {next}: the roots step {direction} {interval} with both chords outside the key, a sideways move that refuses the obvious way home.",
+   "asserts": "two outside chords a whole tone apart in a row",
+   "requires": [
+    "chord",
+    "direction",
+    "interval",
+    "next"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "factKey": "whole-tone-slide"
+  },
+  {
+   "id": "opinion.chorus-avoids-tonic.j01",
+   "kind": "opinion",
+   "variant": "chorus-avoids-tonic",
+   "text": "{Section} never lands on the {tonic} chord, which is why it keeps pushing forward instead of resting.",
+   "asserts": "the chorus has no tonic chord",
+   "requires": [
+    "section",
+    "tonic"
+   ],
+   "certainty": "interpretation",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "factKey": "chorus-avoids-tonic"
+  },
+  {
+   "id": "diatonic.section.j01",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "{Section} stays inside the key, {chordList}, so whatever it does, it does with the key's own chords.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-11-06 (D531): promises something about the section and says nothing",
+   "hold": true
+  },
+  {
+   "id": "diatonic.section.j02",
+   "kind": "diatonic",
+   "variant": "section",
+   "text": "Nothing borrowed in {section}: {chordList}, the key's own chords, and the interest is all in the order.",
+   "asserts": "every chord in the section is in the key",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-11-06 (D531): promises something about the section and says nothing",
+   "hold": true
+  },
+  {
+   "id": "diatonic.named.j01",
+   "kind": "diatonic",
+   "variant": "named",
+   "text": "{Section} stays inside the key, {chordList}, so whatever it does, it does with the key's own chords.",
+   "asserts": "every chord in the section is in the key (a move whose predicate failed)",
+   "requires": [
+    "chordList",
+    "section"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "held 2026-11-06 (D531): promises something about the section and says nothing",
+   "reuse": true,
+   "hold": true
+  },
+  {
+   "id": "diatonic.chord.j01",
+   "kind": "diatonic",
+   "variant": "chord",
+   "text": "{Chord} is {role}.",
+   "asserts": "the chord is in the key; its harmonic function",
+   "requires": [
+    "chord",
+    "role"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows",
+   "reuse": true
+  },
+  {
+   "id": "motion.up.j01",
+   "kind": "motion",
+   "variant": "up",
+   "text": "From {chord} to {next}, {from} moves {direction} {interval} to {to}, so the change sounds joined up rather than a jump.",
+   "asserts": "a chord tone moves by step into the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "motion.up.j02",
+   "kind": "motion",
+   "variant": "up",
+   "text": "{Chord}'s {from} moves {interval} to {to} as {next} comes in, the small step that glues the chords together.",
+   "asserts": "a chord tone moves by step into the next chord",
+   "requires": [
+    "chord",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "motion.down.j01",
+   "kind": "motion",
+   "variant": "down",
+   "text": "From {chord} to {next}, {from} eases {direction} {interval} to {to}: the chords change, the line hardly moves.",
+   "asserts": "a chord tone moves by step into the next chord",
+   "requires": [
+    "chord",
+    "direction",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "motion.down.j02",
+   "kind": "motion",
+   "variant": "down",
+   "text": "As {next} comes in, {chord}'s {from} settles {interval} to {to}, which is why the change feels smooth.",
+   "asserts": "a chord tone moves by step into the next chord",
+   "requires": [
+    "chord",
+    "from",
+    "interval",
+    "next",
+    "to"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.modal-interchange.j05",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} ({numeral}) is borrowed from {source}, built on a root the key doesn't have: with {outsideNotes} in it, the section turns darker and wider than the key's own chords allow.",
+   "asserts": "a chord on a lowered root, borrowed from the named parallel mode",
+   "requires": [
+    "chord",
+    "flatRoot",
+    "numeral",
+    "outsideNotes",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "what.modal-interchange.j06",
+   "kind": "what",
+   "variant": "modal-interchange",
+   "text": "{Chord} ({numeral}) comes in from {source}, on a root the key doesn't have, and darkens the moment without changing key.",
+   "asserts": "a chord on a lowered root, borrowed from the named parallel mode",
+   "requires": [
+    "chord",
+    "flatRoot",
+    "numeral",
+    "source"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-10-03: owner — say what the chord does, not what the chart already shows"
+  },
+  {
+   "id": "diatonic.fold.01",
+   "kind": "diatonic",
+   "variant": "fold",
+   "text": "{Sections} stay inside the key.",
+   "asserts": "several sections stay in the key, said once",
+   "requires": [
+    "sections"
+   ],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-11-06 (D531)",
+   "reuse": true
+  },
+  {
+   "id": "diatonic.fold-all.01",
+   "kind": "diatonic",
+   "variant": "fold-all",
+   "text": "Every chord in the song is from the key.",
+   "asserts": "no section of the song leaves the key, said once",
+   "requires": [],
+   "certainty": "derived",
+   "reviewed": false,
+   "review": "new 2026-11-06 (D531)",
+   "reuse": true
+  }
+ ]
+}

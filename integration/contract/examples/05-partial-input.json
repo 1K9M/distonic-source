@@ -1,0 +1,23 @@
+{
+ "id": "05-partial-input",
+ "tool": "analyse_chord_chart",
+ "purpose": "Line 3 mixes chords with tokens that are neither chords nor words (Xq7, Hm). It is reported by its line number, the result is partial, and the other lines are still analysed.",
+ "arguments": {
+  "chart": "[Verse]\nC    G    Am   F\nC    G    Xq7  F  Hm\nC    F    G    C"
+ },
+ "expect": {
+  "ok": true,
+  "match": {
+   "status": "partial",
+   "input_summary": {
+    "unread_line_numbers": [
+     3
+    ],
+    "parsed_chord_count": 8
+   }
+  },
+  "limitations_include": [
+   "UNREAD_LINES"
+  ]
+ }
+}

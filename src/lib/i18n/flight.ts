@@ -1,0 +1,156 @@
+/**
+ * Chord flight's words (flag `flight`). English is the source; French,
+ * Spanish, Portuguese and Japanese were written by a model and wait for a
+ * native reader like the rest (checked against the app's own words — Play
+ * is Jouer / Reproducir / Tocar / 再生 as in chrome.ts — not proofread). The type makes every language complete.
+ */
+
+import type { Locale } from './locale'
+
+const EN = {
+  view: 'Flight',
+  viewTooltip: 'Fly through the song: every chord is a glass gate on a twelve-note clock.',
+  region: 'Chord flight',
+  play: 'Play',
+  pause: 'Pause',
+  prev: 'Previous chord',
+  next: 'Next chord',
+  seek: 'Position in the song',
+  frame: 'Frame',
+  portrait: 'Portrait 9:16',
+  square: 'Square 1:1',
+  pace: 'Pace',
+  slow: 'Slow',
+  medium: 'Medium',
+  fast: 'Fast',
+  demo: 'Demonstration pace — one bar per chord at {bpm} BPM. Not synchronised with any recording.',
+  measured: 'Timed from the song’s own timing.',
+  empty: 'No chords to fly through yet.',
+  unknown: 'notes unknown',
+  canvas: 'Chord flight. Sounding: {chord} — {notes}.',
+  canvasIdle: 'Chord flight.',
+  solid: 'Solid stars: the chord sounding now',
+  hollow: 'Hollow stars: on their way to the next chord',
+  chords: 'Chords',
+  reduced: 'Reduced motion is on: the picture changes chord by chord, without flying.',
+}
+
+export type FlightStrings = typeof EN
+
+const FR: FlightStrings = {
+  view: 'Vol',
+  viewTooltip: 'Traversez le morceau : chaque accord est une porte de verre sur une horloge à douze notes.',
+  region: 'Vol d’accords',
+  play: 'Jouer',
+  pause: 'Pause',
+  prev: 'Accord précédent',
+  next: 'Accord suivant',
+  seek: 'Position dans le morceau',
+  frame: 'Cadre',
+  portrait: 'Portrait 9:16',
+  square: 'Carré 1:1',
+  pace: 'Allure',
+  slow: 'Lente',
+  medium: 'Moyenne',
+  fast: 'Rapide',
+  demo: 'Allure de démonstration — une mesure par accord à {bpm} BPM. Non synchronisé avec un enregistrement.',
+  measured: 'Calé sur le minutage propre au morceau.',
+  empty: 'Pas encore d’accords à traverser.',
+  unknown: 'notes inconnues',
+  canvas: 'Vol d’accords. En cours : {chord} — {notes}.',
+  canvasIdle: 'Vol d’accords.',
+  solid: 'Étoiles pleines : l’accord qui sonne',
+  hollow: 'Étoiles creuses : en route vers l’accord suivant',
+  chords: 'Accords',
+  reduced: 'Animations réduites : l’image change d’accord en accord, sans voler.',
+}
+
+const ES: FlightStrings = {
+  view: 'Vuelo',
+  viewTooltip: 'Vuela a través de la canción: cada acorde es una puerta de cristal sobre un reloj de doce notas.',
+  region: 'Vuelo de acordes',
+  play: 'Reproducir',
+  pause: 'Pausa',
+  prev: 'Acorde anterior',
+  next: 'Acorde siguiente',
+  seek: 'Posición en la canción',
+  frame: 'Formato',
+  portrait: 'Vertical 9:16',
+  square: 'Cuadrado 1:1',
+  pace: 'Ritmo',
+  slow: 'Lento',
+  medium: 'Medio',
+  fast: 'Rápido',
+  demo: 'Ritmo de demostración: un compás por acorde a {bpm} BPM. No está sincronizado con ninguna grabación.',
+  measured: 'Con la duración propia de la canción.',
+  empty: 'Todavía no hay acordes que recorrer.',
+  unknown: 'notas desconocidas',
+  canvas: 'Vuelo de acordes. Suena: {chord} — {notes}.',
+  canvasIdle: 'Vuelo de acordes.',
+  solid: 'Estrellas llenas: el acorde que suena',
+  hollow: 'Estrellas huecas: camino del acorde siguiente',
+  chords: 'Acordes',
+  reduced: 'Movimiento reducido: la imagen cambia de acorde en acorde, sin volar.',
+}
+
+const PT: FlightStrings = {
+  view: 'Voo',
+  viewTooltip: 'Voe pela música: cada acorde é um portal de vidro num relógio de doze notas.',
+  region: 'Voo de acordes',
+  play: 'Tocar',
+  pause: 'Pausa',
+  prev: 'Acorde anterior',
+  next: 'Próximo acorde',
+  seek: 'Posição na música',
+  frame: 'Formato',
+  portrait: 'Vertical 9:16',
+  square: 'Quadrado 1:1',
+  pace: 'Andamento',
+  slow: 'Lento',
+  medium: 'Médio',
+  fast: 'Rápido',
+  demo: 'Andamento de demonstração — um compasso por acorde a {bpm} BPM. Não está sincronizado com nenhuma gravação.',
+  measured: 'Com a duração própria da música.',
+  empty: 'Ainda não há acordes para percorrer.',
+  unknown: 'notas desconhecidas',
+  canvas: 'Voo de acordes. Soando: {chord} — {notes}.',
+  canvasIdle: 'Voo de acordes.',
+  solid: 'Estrelas cheias: o acorde que soa agora',
+  hollow: 'Estrelas vazadas: a caminho do próximo acorde',
+  chords: 'Acordes',
+  reduced: 'Movimento reduzido: a imagem muda de acorde em acorde, sem voar.',
+}
+
+const JA: FlightStrings = {
+  view: 'フライト',
+  viewTooltip: '曲の中を飛ぶ：各コードは12音の時計の上のガラスのゲートです。',
+  region: 'コード・フライト',
+  play: '再生',
+  pause: '一時停止',
+  prev: '前のコード',
+  next: '次のコード',
+  seek: '曲の中の位置',
+  frame: 'フレーム',
+  portrait: '縦 9:16',
+  square: '正方形 1:1',
+  pace: '速さ',
+  slow: 'ゆっくり',
+  medium: '普通',
+  fast: '速い',
+  demo: 'デモ用の速さ：1コード1小節、{bpm} BPM。録音とは同期していません。',
+  measured: '曲そのもののタイミングに合わせています。',
+  empty: 'まだ飛ぶためのコードがありません。',
+  unknown: '構成音不明',
+  canvas: 'コード・フライト。鳴っているコード：{chord}（{notes}）。',
+  canvasIdle: 'コード・フライト。',
+  solid: '塗りつぶしの星：いま鳴っているコード',
+  hollow: '中空の星：次のコードへ移動中',
+  chords: 'コード',
+  reduced: '視差効果を減らす設定：飛行せず、コードごとに画面が切り替わります。',
+}
+
+const BY: Record<Locale, FlightStrings> = { en: EN, fr: FR, es: ES, pt: PT, ja: JA }
+
+export function flightStrings(locale: Locale): FlightStrings {
+  return BY[locale] ?? EN
+}

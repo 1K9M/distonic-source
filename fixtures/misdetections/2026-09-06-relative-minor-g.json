@@ -1,0 +1,9 @@
+{
+  "id": "2026-09-06-relative-minor-g",
+  "reported": "2026-09-06",
+  "note": "Called E Aeolian. It is G major: it opens on G and the Em is the vi.",
+  "source": "RS200 corpus, found by bench/diag during the opensOnTonic work",
+  "sheet": "[Verse]\nG    Bm   Em   Em\nC    C    G    G",
+  "expect": { "key": "G Ionian" },
+  "status": "fixed"
+}

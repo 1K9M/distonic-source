@@ -1,0 +1,11 @@
+{
+  "id": "2026-09-06-iv-heard-as-tonic",
+  "reported": "2026-09-06",
+  "note": "Called A Ionian: the IV heard as the tonic. Fixed by opensOnTonic on 2026-09-06.",
+  "source": "RS200 corpus; the commonest failure shape, IV heard as I",
+  "sheet": "[Verse]\nE    A    E    A\nE    A    E    E",
+  "expect": {
+    "key": "E Ionian"
+  },
+  "status": "fixed"
+}

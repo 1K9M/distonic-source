@@ -1,0 +1,19 @@
+{
+ "id": "07-oversized-input",
+ "tool": "analyse_chord_chart",
+ "purpose": "129 lines of four chords is 516 chords, over the 512 limit: refused with the count and the limit, never truncated.",
+ "arguments": {
+  "chart": "C  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F\nC  G  Am  F"
+ },
+ "expect": {
+  "ok": false,
+  "error": {
+   "code": "INPUT_TOO_LARGE",
+   "retry": "shorten_chart",
+   "details": {
+    "occurrences": 516,
+    "limit_occurrences": 512
+   }
+  }
+ }
+}

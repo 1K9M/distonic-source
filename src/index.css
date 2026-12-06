@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/*
+ * Dark instrument panel. High contrast, dense, no decoration that isn't
+ * carrying information. Colour is a data channel here, so the chrome stays
+ * grey and gets out of the way.
+ */
+@theme {
+  --color-void: #07080b;
+  --color-panel: #0d0f14;
+  --color-panel-2: #12151c;
+  --color-edge: #1e232e;
+  --color-edge-hot: #2b3243;
+  --color-dim: #6b7488;
+  --color-mid: #9aa4b8;
+  --color-bright: #e6ebf5;
+
+  --color-tonic: #3ddc97;
+  --color-subdominant: #5b8cff;
+  --color-dominant: #ffb020;
+  --color-modal: #b78bff;
+  --color-chromatic: #ff4d6d;
+  --color-nonkey: #00e5ff;
+
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /*
+   * The song view's own breakpoint. Tailwind's `sm` is 640px, which is where
+   * touch targets stop needing to be 44px — a different question from where
+   * the header's three navigation links stop fitting beside the title, the
+   * view switch and the green button. That is 900px.
+   */
+  --breakpoint-nav: 900px;
+
+  /*
+   * The song view's own palette (song-view remodel).
+   *
+   * The instrument-panel greys above are the app's; these are the stage's —
+   * a shade cooler and a shade lighter, because the stage is now the whole
+   * window rather than a band inside it and the old near-black read as a
+   * hole once it filled the screen. The function colours are NOT redefined
+   * here: a chord is one colour everywhere, and that is decided in
+   * lib/colour.ts.
+   */
+  --color-stage: #0b0e12;
+  --color-stage-panel: #0d1117;
+  --color-raised: #141a21;
+  --color-line: #1e2530;
+  --color-line-2: #2a3340;
+  --color-ink: #e6e9ee;
+  --color-muted: #a7b0bd;
+  --color-caption: #7b8593;
+  --color-faint: #4e5a6b;
+  --color-go: #7ad898;
+  --color-go-text: #8be0a4;
+  --color-go-bg: #12261a;
+  --color-cool: #5b8fd6;
+  --color-cool-text: #9cc4ff;
+  --color-cool-bg: #10192a;
+  --color-mix: #c2a4e6;
+  --color-mix-bg: #1a1426;
+}
+
+/*
+ * Stack view (phase 89). Plain custom properties rather than @theme entries:
+ * they are read by SVG fill/stroke, not by utility classes.
+ */
+:root {
+  --color-stack-bass: #ff8a70;
+  --color-stack-middle: #3ddc97;
+  --color-stack-fourth: #9aa4b8;
+  --color-stack-top: #b38cf0;
+  --color-stack-foreign: #ff4d6d;
+  --color-stack-foreign-edge: #9e1430;
+  --color-stack-foreign-ghost: #ff8fa3;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-bright);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Inter', 'Helvetica Neue', sans-serif;
+  font-feature-settings: 'tnum' 1, 'ss01' 1;
+  overflow: hidden;
+}
+
+/* Faint engineering grid behind everything — depth without noise. */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    currentColor 0 1px,
+    transparent 1px 7px
+  );
+  opacity: 0.32;
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #232936;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333b4d;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: riseIn 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* The chord drawer slides over the stage (D390, D394). Transform only: a
+   width transition re-lays-out the stage every frame. */
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes drawerOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+.drawer-in {
+  animation: drawerIn 220ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.drawer-out {
+  animation: drawerOut 180ms cubic-bezier(0.4, 0, 0.8, 0.4) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .drawer-in {
+    animation: none;
+  }
+  .drawer-out {
+    animation: none;
+    visibility: hidden;
+  }
+  * {
+    transition-duration: 1ms !important;
+  }
+}
+
+/*
+  Phase 91, block 8: below 640px, muted words are at least 14px and at least
+  4.5:1 on #0b0e12 — #7b8593 is 5.2:1; the two dimmer greys (4.1 and 2.8)
+  are raised to it. Scoped to the phone layout and the chord sheet, so a
+  desk is drawn as it was.
+*/
+[data-phone-layout] .text-\[\#6b7488\],
+[data-phone-layout] .text-\[\#4e5a6b\],
+[data-chord-sheet] .text-\[\#6b7488\],
+[data-chord-sheet] .text-\[\#4e5a6b\],
+[data-phone-header] .text-\[\#6b7488\],
+[data-scale-strip] .text-\[\#6b7488\] {
+  color: #7b8593;
+}
+[data-chord-sheet] [data-drawer-body] :where(p, li) {
+  font-size: max(14px, 1em);
+}
+/* A 40px segment still gets a 48px target: the hit area reaches into the row's padding. */
+[data-phone-header] [role='radio'] {
+  position: relative;
+}
+[data-phone-header] [role='radio']::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/*
+ * The first paint of a server-rendered page (gallery song, /learn, the front
+ * door, D494): readable on the dark page until the app replaces it.
+ */
+#root > .g-pre {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  color: #c3cad8;
+  font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+#root > .g-pre h1 { color: #e6ebf5; font-size: 24px; font-weight: 600; margin: 0 0 8px; }
+#root > .g-pre h2 { color: #e6ebf5; font-size: 15px; font-weight: 600; margin: 18px 0 4px; }
+#root > .g-pre p, #root > .g-pre pre, #root > .g-pre ul { margin: 0 0 10px; }
+#root > .g-pre ul { padding-left: 20px; list-style: disc; }
+#root > .g-pre a { color: #3ddc97; }

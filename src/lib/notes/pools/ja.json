@@ -1,0 +1,1334 @@
+{
+  "version": "ja-1",
+  "lang": "ja",
+  "note": "Pool ja-1 (phase 92): the 82 active en-7 frames, written in Japanese by a model, same ids, requirements and certainty. Not proofread by a native reader.",
+  "entries": [
+    {
+      "id": "path.closed.05",
+      "kind": "path",
+      "variant": "closed",
+      "text": "ひとつの構成音をコードからコードへたどると、{path}。同じ音が、上がるときは{sharp}、下がるときは{flat}と書かれます。",
+      "asserts": "as above, and the same pitch is spelled two ways along the path",
+      "requires": [
+        "enharmonicPair",
+        "flat",
+        "path",
+        "sharp"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.05; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "path.open.01",
+      "kind": "path",
+      "variant": "open",
+      "text": "ひとつの構成音をコードからコードへたどると、{path}。",
+      "asserts": "a tone can be followed by step through these chords' tones; no voicing is claimed",
+      "requires": [
+        "path"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.open.01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.modal-interchange.08",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{chord}（{numeral}）はこのキーではなく{source}のコードで、違いは{outsideNotes}です。",
+      "asserts": "every note of the chord is in the named parallel scale; its outside notes are named",
+      "requires": [
+        "chord",
+        "numeral",
+        "outsideNotes",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.08; no Japanese reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.secondary-dominant.02",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{chord}は{numeral}と読めます。{targetChord}をねらうコードで、そのあとに{next}が来ます。",
+      "asserts": "the engine reads the chord as the dominant of the named degree; the chord that follows is named",
+      "requires": [
+        "chord",
+        "next",
+        "numeral",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.02; no Japanese reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.tritone-sub.01",
+      "kind": "what",
+      "variant": "tritone-sub",
+      "text": "{chord}は裏コードの{numeral}と読めます。そのあとに{next}が続きます。",
+      "asserts": "the engine reads the chord as a tritone substitute; the chord that follows is named",
+      "requires": [
+        "chord",
+        "next",
+        "numeral"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.tritone-sub.01; no Japanese reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.minor-dominant.02",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{chord}は{numeral}で、3度の{leadingTone}は{tonic}の{leadingInterval}下にあります。",
+      "asserts": "the chord is the major V of a minor-type key; its third is the leading tone, a semitone under the tonic",
+      "requires": [
+        "chord",
+        "leadingInterval",
+        "leadingTone",
+        "numeral",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.02; no Japanese reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.*.fallback",
+      "kind": "what",
+      "variant": "*",
+      "text": "{chord}には、このキーにない{outsideNotes}が含まれます。",
+      "asserts": "the chord has the named notes, outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 what.*.fallback; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.*.fallback",
+      "kind": "reading",
+      "variant": "*",
+      "text": "{chord}は{reading1}とも{reading2}とも読めます。",
+      "asserts": "two accepted readings of the chord",
+      "requires": [
+        "chord",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 reading.*.fallback; no Japanese reader has checked it"
+    },
+    {
+      "id": "diatonic.section.fallback",
+      "kind": "diatonic",
+      "variant": "section",
+      "text": "{section}のコードはすべてキーの中のコードです：{chordList}。",
+      "asserts": "every chord in the section is in the key",
+      "requires": [
+        "chordList",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 diatonic.section.fallback; no Japanese reader has checked it"
+    },
+    {
+      "id": "diatonic.chord.fallback",
+      "kind": "diatonic",
+      "variant": "chord",
+      "text": "{chord}はこのキーの{numeral}です。",
+      "asserts": "the chord is one of the key's own",
+      "requires": [
+        "chord",
+        "numeral"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 diatonic.chord.fallback; no Japanese reader has checked it"
+    },
+    {
+      "id": "diatonic.repeat.01",
+      "kind": "diatonic",
+      "variant": "repeat",
+      "text": "{section}は{source}と同じコードをくり返します：{loop}。",
+      "asserts": "the section plays another section's chords again, and every chord is in the key",
+      "requires": [
+        "loop",
+        "section",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 diatonic.repeat.01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.same.01",
+      "kind": "repeat",
+      "variant": "same",
+      "text": "{section}は{source}と同じコードをくり返します：{loop}。",
+      "asserts": "the section plays another section's chords again, in order",
+      "requires": [
+        "loop",
+        "section",
+        "source"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.same.01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.rollup.01",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "{chords}は、どれもキーの外のコードです。",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.rollup.01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.rollup.02",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "{chords}：どれもキーの外から来ています。",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords",
+        "several"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.rollup.02; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.rollup.03",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "{chords}は、どれもキーの外から来ています。",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.rollup.03; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.rollup.fallback",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "キーの外のコード：{chords}。",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 what.rollup.fallback; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.lean-resolves.d04",
+      "kind": "reading",
+      "variant": "lean-resolves",
+      "text": "{chord}を{reading1}と呼んでも{reading2}と呼んでも、その{leanTone}は{leanTo}へ向かい、{next}で落ち着きます。",
+      "asserts": "either reading leads the same tone to the stated target",
+      "requires": [
+        "chord",
+        "leanTo",
+        "leanTone",
+        "next",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "review": "phase 92: written by a model from en-7 reading.lean-resolves.d04; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.lean-resolves.d08",
+      "kind": "reading",
+      "variant": "lean-resolves",
+      "text": "{reading1}と読んでも{reading2}と読んでも、{chord}の{leanTone}は{leanTo}へ傾き、{targetChord}がそれをかなえます。",
+      "asserts": "two readings fit at that position and the tone resolves in the next chord",
+      "requires": [
+        "chord",
+        "leanTo",
+        "leanTone",
+        "reading1",
+        "reading2",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "review": "phase 92: written by a model from en-7 reading.lean-resolves.d08; no Japanese reader has checked it"
+    },
+    {
+      "id": "opinion.unresolved-dominant.d04",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{chord}は{targetChord}へ傾きますが、曲は代わりに{next}へ向かいます。",
+      "asserts": "{chord} sounds as if it is heading for {targetChord}, but the next chord is {next}.",
+      "requires": [
+        "chord",
+        "targetChord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "factKey": "unresolved-dominant",
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.d04; no Japanese reader has checked it"
+    },
+    {
+      "id": "opinion.unresolved-dominant.d06",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{chord}は{targetChord}を求めて、{next}を受け取ります。",
+      "asserts": "{chord} invites {targetChord}; {next} follows it.",
+      "requires": [
+        "chord",
+        "targetChord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "factKey": "unresolved-dominant",
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.d06; no Japanese reader has checked it"
+    },
+    {
+      "id": "opinion.unresolved-dominant.d07",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "曲は{targetChord}をかわし、{chord}のあと{next}に着地します。",
+      "asserts": "{targetChord} is the expected destination of {chord} and the song avoids it for {next}.",
+      "requires": [
+        "targetChord",
+        "chord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "factKey": "unresolved-dominant",
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.d07; no Japanese reader has checked it"
+    },
+    {
+      "id": "open.count.n02",
+      "kind": "open",
+      "variant": "count",
+      "text": "{section}では、{outsideDetail}。",
+      "asserts": "each outside chord's notes and the notes it brings from outside the key",
+      "requires": [
+        "outsideDetail",
+        "section"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 open.count.n02; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.lean-elsewhere.n01",
+      "kind": "reading",
+      "variant": "lean-elsewhere",
+      "text": "{chord}は{reading1}とも{reading2}とも読めます。その{leanTone}は{leanTo}の{leanInterval}{leanSide}にあってそこをねらいますが、{targetChord}（{targetTones}）の代わりに{next}（{nextTones}）が来ます。",
+      "asserts": "two readings; the leaning tone is the stated step from its target; the chord that follows is not the target",
+      "requires": [
+        "chord",
+        "leanInterval",
+        "leanSide",
+        "leanTo",
+        "leanTone",
+        "next",
+        "nextTones",
+        "reading1",
+        "reading2",
+        "targetChord",
+        "targetTones"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.lean-elsewhere.n01; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.lean-elsewhere.n02",
+      "kind": "reading",
+      "variant": "lean-elsewhere",
+      "text": "{chord}（{tones}）は{reading1}とも{reading2}とも読めます。その{leanTone}は{leanTo}の{leanInterval}{leanSide}にあり、{targetChord}が来るはずの場所に{next}が来ます。",
+      "asserts": "two readings; the leaning tone is the stated step from its target; the chord that follows is not the target",
+      "requires": [
+        "chord",
+        "leanInterval",
+        "leanSide",
+        "leanTo",
+        "leanTone",
+        "next",
+        "reading1",
+        "reading2",
+        "targetChord",
+        "tones"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.lean-elsewhere.n02; no Japanese reader has checked it"
+    },
+    {
+      "id": "motion.down.n01",
+      "kind": "motion",
+      "variant": "down",
+      "text": "{chord}から{next}へ、{from}が{interval}{direction}の{to}へすべります。これ以上ない小さな一歩で、まっすぐトニックのコードへ。",
+      "asserts": "a tone moves a semitone onto a tone of the tonic chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "homeStep",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.down.n01; no Japanese reader has checked it"
+    },
+    {
+      "id": "motion.up.n01",
+      "kind": "motion",
+      "variant": "up",
+      "text": "{chord}から{next}へ、{from}が{interval}{direction}の{to}へすべります。これ以上ない小さな一歩で、まっすぐトニックのコードへ。",
+      "asserts": "a tone moves a semitone onto a tone of the tonic chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "homeStep",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.up.n01; no Japanese reader has checked it"
+    },
+    {
+      "id": "path.closed.n01",
+      "kind": "path",
+      "variant": "closed",
+      "text": "ひとつの構成音をコードからコードへたどると、{path}。{riseFall}。上がるときは{sharp}として{sharpTo}へ、下がるときは{flat}として{flatTo}へ向かいます。同じ音が、向きによって違う名前になるのです。",
+      "asserts": "a chord-tone path that closes; its step totals; one pitch spelled sharp where the next step rises and flat where it falls",
+      "requires": [
+        "enharmonicPair",
+        "flat",
+        "flatTo",
+        "path",
+        "riseFall",
+        "sharp",
+        "sharpTo"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.n01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "path.open.n01",
+      "kind": "path",
+      "variant": "open",
+      "text": "ひとつの構成音をコードからコードへたどると、{path}。{riseFall}。",
+      "asserts": "a chord-tone path with its step totals",
+      "requires": [
+        "path",
+        "riseFall"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.open.n01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "opinion.unresolved-dominant.n01",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{targetChord}のために用意された場所に{next}が入ります。{next}は{targetChord}の{shared}を残しているので、まちがいではなく惜しいはずれに聞こえ、そのあと{afterNext}が、{next}の残していた{lowered}を下げます。",
+      "asserts": "the arriving chord shares two or more notes with the target, and the chord after it lowers one of them",
+      "requires": [
+        "afterNext",
+        "lowered",
+        "nearMiss",
+        "next",
+        "shared",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.n01; no Japanese reader has checked it",
+      "factKey": "unresolved-dominant"
+    },
+    {
+      "id": "opinion.unresolved-dominant.n02",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{targetChord}が来るはずの場所に{next}が来て、その{shared}を残しています。まちがいではなく、惜しいはずれです。",
+      "asserts": "the arriving chord shares two or more notes with the target",
+      "requires": [
+        "nearMiss",
+        "next",
+        "shared",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.n02; no Japanese reader has checked it",
+      "factKey": "unresolved-dominant"
+    },
+    {
+      "id": "what.outside-key.n01",
+      "kind": "what",
+      "variant": "outside-key",
+      "text": "{chord}（{tones}）は、このキーにない{outsideNotes}を持ち込みます。",
+      "asserts": "the chord's notes, and which of them are outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes",
+        "tones"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.outside-key.n01; no Japanese reader has checked it"
+    },
+    {
+      "id": "diatonic.named.fallback",
+      "kind": "diatonic",
+      "variant": "named",
+      "text": "{section}のコードはすべてキーの中のコードです：{chordList}。",
+      "asserts": "the section's chords, all in the key",
+      "requires": [
+        "chordList",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 diatonic.named.fallback; no Japanese reader has checked it"
+    },
+    {
+      "id": "path.closed.p01",
+      "kind": "path",
+      "variant": "closed",
+      "text": "ひとつの構成音をコードからコードへたどると、{path}。",
+      "asserts": "a chord-tone path that comes back where it started",
+      "requires": [
+        "path"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.p01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "path.closed.p02",
+      "kind": "path",
+      "variant": "closed",
+      "text": "ひとつの構成音をコードからコードへたどると、{path}。{riseFall}。",
+      "asserts": "a chord-tone path that closes, and its step totals",
+      "requires": [
+        "path",
+        "riseFall"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.p02; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.many.01",
+      "kind": "repeat",
+      "variant": "many",
+      "text": "{sections}は{source}と同じコードをくり返します：{loop}。",
+      "asserts": "several sections play another section's chords again, in order",
+      "requires": [
+        "loop",
+        "sections",
+        "source"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.many.01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "diatonic.repeat-many.01",
+      "kind": "diatonic",
+      "variant": "repeat-many",
+      "text": "{sections}は{source}と同じコードをくり返します：{loop}。",
+      "asserts": "several sections play another section's chords again, all in the key",
+      "requires": [
+        "loop",
+        "sections",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 diatonic.repeat-many.01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-up.p01",
+      "kind": "repeat",
+      "variant": "transposed-up",
+      "text": "{section}は{source}の{sourceChords}を{interval}上で弾き直します：{lifted}。",
+      "asserts": "a section plays an earlier one's chords moved up",
+      "requires": [
+        "interval",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-up.p01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-up.p02",
+      "kind": "repeat",
+      "variant": "transposed-up",
+      "text": "{section}は{source}の{sourceChords}を{interval}上で弾き直します：{lifted}。どれもキーの外のコードです。",
+      "asserts": "a section plays an earlier one's chords moved up, every one outside the key",
+      "requires": [
+        "interval",
+        "liftOutside",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-up.p02; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-down.p01",
+      "kind": "repeat",
+      "variant": "transposed-down",
+      "text": "{section}は{source}の{sourceChords}を{interval}下で弾き直します：{lifted}。",
+      "asserts": "a section plays an earlier one's chords moved down",
+      "requires": [
+        "interval",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-down.p01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-down.p02",
+      "kind": "repeat",
+      "variant": "transposed-down",
+      "text": "{section}は{source}の{sourceChords}を{interval}下で弾き直します：{lifted}。どれもキーの外のコードです。",
+      "asserts": "a section plays an earlier one's chords moved down, every one outside the key",
+      "requires": [
+        "interval",
+        "liftOutside",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-down.p02; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j01",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{chord}は、マイナーキーが自分のルールを破る瞬間です。ここで自然なコードは{keyChord}ですが、{chord}は{changedFrom}を{leadingTone}に上げ、{tonic}の{leadingInterval}下に置きます。この一音のおかげで、{next}への戻りが漂流ではなく到着に聞こえます。",
+      "asserts": "the chord is the raised v of a minor key, its third a semitone under the tonic, and the tonic follows",
+      "requires": [
+        "changedFrom",
+        "chord",
+        "homeNext",
+        "keyChord",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j02",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "キー本来の{keyChord}では、{next}への戻りがぼやけてしまいます。{chord}は{leadingTone}を{tonic}の{leadingInterval}下に置き、その一歩を引力に変えます。",
+      "asserts": "the raised v, set against the key's own minor v, with the tonic following",
+      "requires": [
+        "chord",
+        "homeNext",
+        "keyChord",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j02; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j03",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{chord}は、マイナーキーに足りない引力を与えます。{tonic}の{leadingInterval}下の{leadingTone}が、{next}への進行をほとんど強制します。",
+      "asserts": "the raised v's leading tone, the tonic following",
+      "requires": [
+        "chord",
+        "homeNext",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j03; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j04",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{chord}はトニックへのいちばん強い引力、{tonic}の{leadingInterval}下の{leadingTone}を持っていますが、曲はそれを{next}に使います。",
+      "asserts": "the raised v's leading tone, and a chord other than the tonic following",
+      "requires": [
+        "awayNext",
+        "chord",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j04; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "opinion.chromatic-slide.01",
+      "kind": "opinion",
+      "variant": "chromatic-slide",
+      "text": "{chord}、{next}、{afterNext}：ルートが一つ前より{interval}ずつ下がり、セクションはカデンツに導かれるのではなく、トニックまですべり降ります。",
+      "asserts": "three chords whose roots fall a semitone at a time into the tonic",
+      "requires": [
+        "afterNext",
+        "chord",
+        "interval",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.chromatic-slide.01; no Japanese reader has checked it",
+      "factKey": "chromatic-slide",
+      "reuse": true
+    },
+    {
+      "id": "what.modal-interchange.j01",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{chord}は、キーの{keyChord}の{changedFrom}を{changedNotes}に下げたコードで、{source}から借りた影です。ルートは同じ、色は暗く、転調はしていません。",
+      "asserts": "a chord of the key with one note lowered, read as borrowed from the named parallel mode",
+      "requires": [
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "darker",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j02",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "キーが{keyChord}を待つところで、曲は{chord}を弾きます。{changedFrom}の代わりの{changedNotes}が、{source}のようにその瞬間を暗くし、トニックからは離れません。",
+      "asserts": "a chord of the key with one note lowered, read as borrowed from the named parallel mode",
+      "requires": [
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "darker",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j03",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{chord}は、キーの{keyChord}の{changedFrom}を{changedNotes}に上げたコードで、{source}から借りた明るさです。ルートは同じ、色は明るく、転調はしていません。",
+      "asserts": "a chord of the key with one note raised, read as borrowed from the named parallel mode",
+      "requires": [
+        "brighter",
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j03; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j04",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "キーが{keyChord}を待つところで、曲は{chord}を弾きます。{changedFrom}の代わりの{changedNotes}が、{source}のように光を差し込み、トニックからは離れません。",
+      "asserts": "a chord of the key with one note raised, read as borrowed from the named parallel mode",
+      "requires": [
+        "brighter",
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j04; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.secondary-dominant.j01",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{chord}は{targetChord}に、ひととき属和音の引力を貸します。その{leanTone}は{leanTo}の{leanInterval}下にあり、{targetChord}は小さな帰宅のように聞こえます。",
+      "asserts": "a dominant of a degree of the key, its third resolving up a semitone to the target, which follows",
+      "requires": [
+        "chord",
+        "leanInterval",
+        "leanTo",
+        "leanTone",
+        "targetChord",
+        "targetFollows"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.secondary-dominant.j02",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{chord}のおかげで、{targetChord}はただの次のコードではなく目的地に聞こえます。ほんの一瞬、曲はそれをトニックのように扱います。",
+      "asserts": "a dominant of a degree of the key, the target following",
+      "requires": [
+        "chord",
+        "targetChord",
+        "targetFollows"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.secondary-dominant.j03",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{chord}は、{targetChord}を短い休み場所にするかのように、そちらへ傾きます。",
+      "asserts": "a dominant of a degree of the key whose target does not follow",
+      "requires": [
+        "chord",
+        "targetAway",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.j03; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.tritone-sub.j01",
+      "kind": "what",
+      "variant": "tritone-sub",
+      "text": "{chord}は思いがけない角度からドミナントの役目を果たし、わかりやすい道よりもなめらかに{next}へすべり込みます。",
+      "asserts": "a tritone substitute for the dominant of the next chord",
+      "requires": [
+        "chord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.tritone-sub.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.outside-key.j01",
+      "kind": "what",
+      "variant": "outside-key",
+      "text": "{chord}はキーにない{outsideNotes}を持ち込み、まわりのどのコードからも浮き上がります。",
+      "asserts": "the chord has notes outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.outside-key.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.outside-key.j02",
+      "kind": "what",
+      "variant": "outside-key",
+      "text": "{chord}はキーの中のどれでも説明できません。外から{outsideNotes}を持ち込み、その違和感こそが色になっています。",
+      "asserts": "the chord has notes outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.outside-key.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:four-chord-loop.j01",
+      "kind": "what",
+      "variant": "move:four-chord-loop",
+      "text": "{section}は{loop}をくり返します。始まりも終わりもない{loopCount}つのコードで、終わる一文というより長いひと息に聞こえます。",
+      "asserts": "a four-chord loop going round the section",
+      "requires": [
+        "loop",
+        "loopCount",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:four-chord-loop.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:four-chord-loop.j02",
+      "kind": "what",
+      "variant": "move:four-chord-loop",
+      "text": "{section}は{loop}のループです。{loopCount}つのコードがたどり着かずにバトンを渡し続けるので、ループだけでセクション全体を運べます。",
+      "asserts": "a four-chord loop going round the section",
+      "requires": [
+        "loop",
+        "loopCount",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:four-chord-loop.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:three-chords.j01",
+      "kind": "what",
+      "variant": "move:three-chords",
+      "text": "{section}は最初から最後までI、IV、Vだけ（{chordList}）。いちばん古い骨組みで、何も邪魔しないよう、わざと簡素にしています。",
+      "asserts": "the section uses only the key's I, IV and V",
+      "requires": [
+        "chordList",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:three-chords.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:relative-minor.j01",
+      "kind": "what",
+      "variant": "move:relative-minor",
+      "text": "{section}は何度も{numeral}の{chord}に戻ります。キーの暗い双子で、メジャーの曲に影を落とします。",
+      "asserts": "the section dwells on vi",
+      "requires": [
+        "chord",
+        "numeral",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:relative-minor.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:two-five-one.j01",
+      "kind": "what",
+      "variant": "move:two-five-one",
+      "text": "{run}：ii、V、I。いちばん踏み固められた帰り道を、{section}がたどります。",
+      "asserts": "a ii, V, I run into the home chord",
+      "requires": [
+        "run",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:two-five-one.j01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.move:amen-ending.j01",
+      "kind": "what",
+      "variant": "move:amen-ending",
+      "text": "{prev}から{chord}（{prevNumeral}から{numeral}）は、やわらかな帰り道、「アーメン終止」です。何も引っぱらず、すべてが落ち着きます。",
+      "asserts": "a plagal close, IV to I",
+      "requires": [
+        "chord",
+        "numeral",
+        "prev",
+        "prevNumeral"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:amen-ending.j01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.move:amen-ending.j02",
+      "kind": "what",
+      "variant": "move:amen-ending",
+      "text": "{section}は{prev}から{chord}（{prevNumeral}から{numeral}）で帰ります。ドミナントの押しではなく、やわらかな「アーメン終止」です。",
+      "asserts": "a plagal close, IV to I, at a phrase end",
+      "requires": [
+        "chord",
+        "numeral",
+        "prev",
+        "prevNumeral",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:amen-ending.j02; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.move:deceptive-cadence.j01",
+      "kind": "what",
+      "variant": "move:deceptive-cadence",
+      "text": "トニックが来るはずの場所に{chord}が来ます。曲は帰ると約束して、横へそれます。",
+      "asserts": "a deceptive cadence, V to vi",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:deceptive-cadence.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:key-lift.j01",
+      "kind": "what",
+      "variant": "move:key-lift",
+      "text": "{chord}でループが一段高く始まり直します。最後のサビを持ち上げる、いちばん古い手です。",
+      "asserts": "the loop restarts transposed up",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:key-lift.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:borrowed-iv.j01",
+      "kind": "what",
+      "variant": "move:borrowed-iv",
+      "text": "{chord}は、同主短調から借りてマイナーにしたivです。ほろ苦いコードで、戻る前の一瞬の影になります。",
+      "asserts": "a minor iv in a major key",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:borrowed-iv.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:flat-seven.j01",
+      "kind": "what",
+      "variant": "move:flat-seven",
+      "text": "{chord}は♭VII、導音の引っぱりなしにトニックへ戻る借用コードです。多くのロックの響きです。",
+      "asserts": "a major chord on the lowered seventh",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:flat-seven.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.move:secondary-dominant.j01",
+      "kind": "what",
+      "variant": "move:secondary-dominant",
+      "text": "{chord}は、ほんの一瞬、{targetChord}をトニックであるかのように曲を向けます。",
+      "asserts": "a secondary dominant toward the target",
+      "requires": [
+        "chord",
+        "targetChord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:secondary-dominant.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.two.j01",
+      "kind": "reading",
+      "variant": "two",
+      "text": "{chord}は{reading1}とも{reading2}とも聞こえ、その迷いも色の一部です。",
+      "asserts": "the chord has two readings",
+      "requires": [
+        "chord",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.two.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.two.j02",
+      "kind": "reading",
+      "variant": "two",
+      "text": "{reading1}とも{reading2}とも聞こえる{chord}は、{next}が来るまで答えを保留します。",
+      "asserts": "the chord has two readings; the next chord is named",
+      "requires": [
+        "chord",
+        "next",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.two.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "reading.lean-resolves.j01",
+      "kind": "reading",
+      "variant": "lean-resolves",
+      "text": "{chord}を{reading1}と聞いても{reading2}と聞いても、その{leanTone}は{leanTo}へ行きたがり、{targetChord}がそれをそのままかなえます。",
+      "asserts": "two readings, the leaning tone resolving as the target follows",
+      "requires": [
+        "chord",
+        "leanTo",
+        "leanTone",
+        "reading1",
+        "reading2",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.lean-resolves.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "opinion.whole-tone-slide.j01",
+      "kind": "opinion",
+      "variant": "whole-tone-slide",
+      "text": "{chord}から{next}へ、ルートは{interval}{direction}へ動き、どちらもキーの外のコードです。トニックへのわかりやすい道を断る、横への一歩です。",
+      "asserts": "two outside chords a whole tone apart in a row",
+      "requires": [
+        "chord",
+        "direction",
+        "interval",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.whole-tone-slide.j01; no Japanese reader has checked it",
+      "factKey": "whole-tone-slide"
+    },
+    {
+      "id": "opinion.chorus-avoids-tonic.j01",
+      "kind": "opinion",
+      "variant": "chorus-avoids-tonic",
+      "text": "{section}は一度も{tonic}のコードに落ち着きません。だから休まず前へ進む勢いがあります。",
+      "asserts": "the chorus has no tonic chord",
+      "requires": [
+        "section",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.chorus-avoids-tonic.j01; no Japanese reader has checked it",
+      "factKey": "chorus-avoids-tonic"
+    },
+    {
+      "id": "diatonic.chord.j01",
+      "kind": "diatonic",
+      "variant": "chord",
+      "text": "{chord}は{role}です。",
+      "asserts": "the chord is in the key; its harmonic function",
+      "requires": [
+        "chord",
+        "role"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 diatonic.chord.j01; no Japanese reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "motion.up.j01",
+      "kind": "motion",
+      "variant": "up",
+      "text": "{chord}から{next}へ、{from}が{interval}{direction}の{to}へ移ります。跳ぶのではなく、つながって聞こえる変わり方です。",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.up.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "motion.up.j02",
+      "kind": "motion",
+      "variant": "up",
+      "text": "{next}が来ると、{chord}の{from}が{interval}上の{to}へ上がります。コードをつなぎとめる小さな一歩です。",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.up.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "motion.down.j01",
+      "kind": "motion",
+      "variant": "down",
+      "text": "{chord}から{next}へ、{from}が{interval}{direction}の{to}に落ち着きます。コードは変わっても、線はほとんど動きません。",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.down.j01; no Japanese reader has checked it"
+    },
+    {
+      "id": "motion.down.j02",
+      "kind": "motion",
+      "variant": "down",
+      "text": "{next}が来ると、{chord}の{from}が{interval}下の{to}へ下がります。だから変わり目がこんなにやわらかいのです。",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.down.j02; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j05",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{chord}（{numeral}）は{source}から借りたコードで、ルートはキーにない音です。{outsideNotes}によって、セクションはキーのコードだけでは出せない暗さと広がりを持ちます。",
+      "asserts": "a chord on a lowered root, borrowed from the named parallel mode",
+      "requires": [
+        "chord",
+        "flatRoot",
+        "numeral",
+        "outsideNotes",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j05; no Japanese reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j06",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{chord}（{numeral}）は{source}から来たコードで、ルートはキーにない音です。転調せずにその瞬間を暗くします。",
+      "asserts": "a chord on a lowered root, borrowed from the named parallel mode",
+      "requires": [
+        "chord",
+        "flatRoot",
+        "numeral",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j06; no Japanese reader has checked it"
+    },
+    {
+      "id": "diatonic.fold.01",
+      "kind": "diatonic",
+      "variant": "fold",
+      "text": "{sections}はキーの中にとどまっています。",
+      "asserts": "several sections stay in the key, said once",
+      "requires": [
+        "sections"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "new 2026-11-06 (D531): written by a model; no native reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "diatonic.fold-all.01",
+      "kind": "diatonic",
+      "variant": "fold-all",
+      "text": "この曲のコードはすべてキーの中のコードです。",
+      "asserts": "no section of the song leaves the key, said once",
+      "requires": [],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "new 2026-11-06 (D531): written by a model; no native reader has checked it",
+      "reuse": true
+    }
+  ]
+}

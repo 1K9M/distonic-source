@@ -1,0 +1,11 @@
+{
+  "id": "2026-09-06-dominant-heard-as-tonic",
+  "reported": "2026-09-06",
+  "note": "Says Ab Ionian. The song is in Db — the Ab is the V it keeps sitting on.",
+  "source": "RS200 corpus, still failing after the opensOnTonic work",
+  "sheet": "[Verse]\nAb   Ab   Ab   Ab\nDbm  Bbb  Ab   Ab",
+  "expect": {
+    "key": "Db Ionian"
+  },
+  "status": "known-gap"
+}

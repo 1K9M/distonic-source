@@ -1,0 +1,11 @@
+{
+  "id": "2026-09-06-riff-outweighs-opening",
+  "reported": "2026-09-06",
+  "note": "Says F Ionian. The song opens on G5 and returns to it; F is the bVII of the riff.",
+  "source": "RS200 corpus, still failing after the opensOnTonic work",
+  "sheet": "[Verse]\nG5   F    F    F\nF    F    G5   F",
+  "expect": {
+    "key": "G Ionian"
+  },
+  "status": "known-gap"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "06-invalid-input",
+ "tool": "analyse_chord_chart",
+ "purpose": "An unsupported mode in the assumed key is an error naming the field, not an ignored override.",
+ "arguments": {
+  "chart": "C  F  G  C",
+  "key_override": {
+   "tonic": "C",
+   "mode": "harmonic minor"
+  }
+ },
+ "expect": {
+  "ok": false,
+  "error": {
+   "code": "INVALID_INPUT",
+   "retry": "correct_arguments"
+  },
+  "message_includes": "key_override.mode"
+ }
+}

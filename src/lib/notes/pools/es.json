@@ -1,0 +1,1334 @@
+{
+  "version": "es-1",
+  "lang": "es",
+  "note": "Pool es-1 (phase 92): the 82 active en-7 frames, written in Spanish by a model, same ids, requirements and certainty. Not proofread by a native reader.",
+  "entries": [
+    {
+      "id": "path.closed.05",
+      "kind": "path",
+      "variant": "closed",
+      "text": "Sigue una misma nota de acorde en acorde: {path}. La misma altura se escribe {sharp} al subir y {flat} al bajar.",
+      "asserts": "as above, and the same pitch is spelled two ways along the path",
+      "requires": [
+        "enharmonicPair",
+        "flat",
+        "path",
+        "sharp"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.05; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "path.open.01",
+      "kind": "path",
+      "variant": "open",
+      "text": "Sigue una misma nota de acorde en acorde: {path}.",
+      "asserts": "a tone can be followed by step through these chords' tones; no voicing is claimed",
+      "requires": [
+        "path"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.open.01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.modal-interchange.08",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{Chord} ({numeral}) pertenece a {source}, no a la tonalidad: la diferencia es {outsideNotes}.",
+      "asserts": "every note of the chord is in the named parallel scale; its outside notes are named",
+      "requires": [
+        "chord",
+        "numeral",
+        "outsideNotes",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.08; no Spanish reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.secondary-dominant.02",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{Chord} se lee como {numeral}: apunta a {targetChord}, y después viene {next}.",
+      "asserts": "the engine reads the chord as the dominant of the named degree; the chord that follows is named",
+      "requires": [
+        "chord",
+        "next",
+        "numeral",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.02; no Spanish reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.tritone-sub.01",
+      "kind": "what",
+      "variant": "tritone-sub",
+      "text": "{Chord} puede leerse como {numeral}, un sustituto tritonal; luego viene {next}.",
+      "asserts": "the engine reads the chord as a tritone substitute; the chord that follows is named",
+      "requires": [
+        "chord",
+        "next",
+        "numeral"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.tritone-sub.01; no Spanish reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.minor-dominant.02",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{Chord} es {numeral}, con {leadingTone} como tercera, {leadingInterval} por debajo de {tonic}.",
+      "asserts": "the chord is the major V of a minor-type key; its third is the leading tone, a semitone under the tonic",
+      "requires": [
+        "chord",
+        "leadingInterval",
+        "leadingTone",
+        "numeral",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.02; no Spanish reader has checked it",
+      "fallback": true
+    },
+    {
+      "id": "what.*.fallback",
+      "kind": "what",
+      "variant": "*",
+      "text": "{Chord} contiene {outsideNotes}, fuera de la tonalidad.",
+      "asserts": "the chord has the named notes, outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 what.*.fallback; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.*.fallback",
+      "kind": "reading",
+      "variant": "*",
+      "text": "{Chord} se lee como {reading1} o como {reading2}.",
+      "asserts": "two accepted readings of the chord",
+      "requires": [
+        "chord",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 reading.*.fallback; no Spanish reader has checked it"
+    },
+    {
+      "id": "diatonic.section.fallback",
+      "kind": "diatonic",
+      "variant": "section",
+      "text": "Todos los acordes de {section} son de la tonalidad: {chordList}.",
+      "asserts": "every chord in the section is in the key",
+      "requires": [
+        "chordList",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 diatonic.section.fallback; no Spanish reader has checked it"
+    },
+    {
+      "id": "diatonic.chord.fallback",
+      "kind": "diatonic",
+      "variant": "chord",
+      "text": "{Chord} es el {numeral} de la tonalidad.",
+      "asserts": "the chord is one of the key's own",
+      "requires": [
+        "chord",
+        "numeral"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 diatonic.chord.fallback; no Spanish reader has checked it"
+    },
+    {
+      "id": "diatonic.repeat.01",
+      "kind": "diatonic",
+      "variant": "repeat",
+      "text": "{Section} repite los acordes de {source}: {loop}.",
+      "asserts": "the section plays another section's chords again, and every chord is in the key",
+      "requires": [
+        "loop",
+        "section",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 diatonic.repeat.01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.same.01",
+      "kind": "repeat",
+      "variant": "same",
+      "text": "{Section} repite los acordes de {source}: {loop}.",
+      "asserts": "the section plays another section's chords again, in order",
+      "requires": [
+        "loop",
+        "section",
+        "source"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.same.01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.rollup.01",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "{Chords} están todos fuera de la tonalidad.",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.rollup.01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.rollup.02",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "{Chords}: todos vienen de fuera de la tonalidad.",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords",
+        "several"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.rollup.02; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.rollup.03",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "{Chords} vienen todos de fuera de la tonalidad.",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.rollup.03; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.rollup.fallback",
+      "kind": "what",
+      "variant": "rollup",
+      "text": "Fuera de la tonalidad: {chords}.",
+      "asserts": "each named chord has at least one note outside the key",
+      "requires": [
+        "chords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 what.rollup.fallback; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.lean-resolves.d04",
+      "kind": "reading",
+      "variant": "lean-resolves",
+      "text": "Llama a {chord} {reading1} o {reading2}: su {leanTone} corre hacia {leanTo}, y es en {next} donde se posa.",
+      "asserts": "either reading leads the same tone to the stated target",
+      "requires": [
+        "chord",
+        "leanTo",
+        "leanTone",
+        "next",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "review": "phase 92: written by a model from en-7 reading.lean-resolves.d04; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.lean-resolves.d08",
+      "kind": "reading",
+      "variant": "lean-resolves",
+      "text": "El {leanTone} de {chord} se inclina hacia {leanTo}, se lea como {reading1} o como {reading2}, y {targetChord} se lo da.",
+      "asserts": "two readings fit at that position and the tone resolves in the next chord",
+      "requires": [
+        "chord",
+        "leanTo",
+        "leanTone",
+        "reading1",
+        "reading2",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "review": "phase 92: written by a model from en-7 reading.lean-resolves.d08; no Spanish reader has checked it"
+    },
+    {
+      "id": "opinion.unresolved-dominant.d04",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{Chord} se inclina hacia {targetChord}, y la canción gira hacia {next} en su lugar.",
+      "asserts": "{chord} sounds as if it is heading for {targetChord}, but the next chord is {next}.",
+      "requires": [
+        "chord",
+        "targetChord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "factKey": "unresolved-dominant",
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.d04; no Spanish reader has checked it"
+    },
+    {
+      "id": "opinion.unresolved-dominant.d06",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{Chord} pide {targetChord} y recibe {next}.",
+      "asserts": "{chord} invites {targetChord}; {next} follows it.",
+      "requires": [
+        "chord",
+        "targetChord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "factKey": "unresolved-dominant",
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.d06; no Spanish reader has checked it"
+    },
+    {
+      "id": "opinion.unresolved-dominant.d07",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "La canción esquiva {targetChord}: después de {chord}, se posa en {next}.",
+      "asserts": "{targetChord} is the expected destination of {chord} and the song avoids it for {next}.",
+      "requires": [
+        "targetChord",
+        "chord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "source": "claude -p draft, filtered (calib/lib/pools.ts)",
+      "factKey": "unresolved-dominant",
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.d07; no Spanish reader has checked it"
+    },
+    {
+      "id": "open.count.n02",
+      "kind": "open",
+      "variant": "count",
+      "text": "En {section}, {outsideDetail}.",
+      "asserts": "each outside chord's notes and the notes it brings from outside the key",
+      "requires": [
+        "outsideDetail",
+        "section"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 open.count.n02; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.lean-elsewhere.n01",
+      "kind": "reading",
+      "variant": "lean-elsewhere",
+      "text": "Lee {chord} como {reading1} o como {reading2}: su {leanTone} está {leanInterval} {leanSide} {leanTo} y apunta hacia allí, pero llega {next} ({nextTones}) en lugar de {targetChord} ({targetTones}).",
+      "asserts": "two readings; the leaning tone is the stated step from its target; the chord that follows is not the target",
+      "requires": [
+        "chord",
+        "leanInterval",
+        "leanSide",
+        "leanTo",
+        "leanTone",
+        "next",
+        "nextTones",
+        "reading1",
+        "reading2",
+        "targetChord",
+        "targetTones"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.lean-elsewhere.n01; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.lean-elsewhere.n02",
+      "kind": "reading",
+      "variant": "lean-elsewhere",
+      "text": "{Chord} ({tones}) puede leerse como {reading1} o como {reading2}; su {leanTone} está {leanInterval} {leanSide} {leanTo}, y llega {next} donde se esperaba {targetChord}.",
+      "asserts": "two readings; the leaning tone is the stated step from its target; the chord that follows is not the target",
+      "requires": [
+        "chord",
+        "leanInterval",
+        "leanSide",
+        "leanTo",
+        "leanTone",
+        "next",
+        "reading1",
+        "reading2",
+        "targetChord",
+        "tones"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.lean-elsewhere.n02; no Spanish reader has checked it"
+    },
+    {
+      "id": "motion.down.n01",
+      "kind": "motion",
+      "variant": "down",
+      "text": "Entre {chord} y {next}, {from} se desliza {interval} {direction}, hasta {to}: el paso más pequeño posible, directo al acorde de tónica.",
+      "asserts": "a tone moves a semitone onto a tone of the tonic chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "homeStep",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.down.n01; no Spanish reader has checked it"
+    },
+    {
+      "id": "motion.up.n01",
+      "kind": "motion",
+      "variant": "up",
+      "text": "Entre {chord} y {next}, {from} se desliza {interval} {direction}, hasta {to}: el paso más pequeño posible, directo al acorde de tónica.",
+      "asserts": "a tone moves a semitone onto a tone of the tonic chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "homeStep",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.up.n01; no Spanish reader has checked it"
+    },
+    {
+      "id": "path.closed.n01",
+      "kind": "path",
+      "variant": "closed",
+      "text": "Sigue una misma nota de acorde en acorde: {path}; {riseFall}. Se escribe {sharp} al subir, hacia {sharpTo}, y {flat} al bajar, hacia {flatTo}: la misma altura, mirando en cada dirección.",
+      "asserts": "a chord-tone path that closes; its step totals; one pitch spelled sharp where the next step rises and flat where it falls",
+      "requires": [
+        "enharmonicPair",
+        "flat",
+        "flatTo",
+        "path",
+        "riseFall",
+        "sharp",
+        "sharpTo"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.n01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "path.open.n01",
+      "kind": "path",
+      "variant": "open",
+      "text": "Sigue una misma nota de acorde en acorde: {path}; {riseFall}.",
+      "asserts": "a chord-tone path with its step totals",
+      "requires": [
+        "path",
+        "riseFall"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.open.n01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "opinion.unresolved-dominant.n01",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{Next} ocupa el lugar para el que se preparó {targetChord}: conserva {shared} de {targetChord}, así que suena como un fallo por poco y no como un error, y luego {afterNext} baja el {lowered} que {next} había conservado.",
+      "asserts": "the arriving chord shares two or more notes with the target, and the chord after it lowers one of them",
+      "requires": [
+        "afterNext",
+        "lowered",
+        "nearMiss",
+        "next",
+        "shared",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.n01; no Spanish reader has checked it",
+      "factKey": "unresolved-dominant"
+    },
+    {
+      "id": "opinion.unresolved-dominant.n02",
+      "kind": "opinion",
+      "variant": "unresolved-dominant",
+      "text": "{Next} llega donde se esperaba {targetChord} y conserva {shared} de él: un fallo por poco, no un error.",
+      "asserts": "the arriving chord shares two or more notes with the target",
+      "requires": [
+        "nearMiss",
+        "next",
+        "shared",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.unresolved-dominant.n02; no Spanish reader has checked it",
+      "factKey": "unresolved-dominant"
+    },
+    {
+      "id": "what.outside-key.n01",
+      "kind": "what",
+      "variant": "outside-key",
+      "text": "{Chord} ({tones}) trae {outsideNotes}, fuera de la tonalidad.",
+      "asserts": "the chord's notes, and which of them are outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes",
+        "tones"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.outside-key.n01; no Spanish reader has checked it"
+    },
+    {
+      "id": "diatonic.named.fallback",
+      "kind": "diatonic",
+      "variant": "named",
+      "text": "Todos los acordes de {section} son de la tonalidad: {chordList}.",
+      "asserts": "the section's chords, all in the key",
+      "requires": [
+        "chordList",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "fallback": true,
+      "review": "phase 92: written by a model from en-7 diatonic.named.fallback; no Spanish reader has checked it"
+    },
+    {
+      "id": "path.closed.p01",
+      "kind": "path",
+      "variant": "closed",
+      "text": "Sigue una misma nota de acorde en acorde: {path}.",
+      "asserts": "a chord-tone path that comes back where it started",
+      "requires": [
+        "path"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.p01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "path.closed.p02",
+      "kind": "path",
+      "variant": "closed",
+      "text": "Sigue una misma nota de acorde en acorde: {path}; {riseFall}.",
+      "asserts": "a chord-tone path that closes, and its step totals",
+      "requires": [
+        "path",
+        "riseFall"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 path.closed.p02; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.many.01",
+      "kind": "repeat",
+      "variant": "many",
+      "text": "{Sections} repiten los acordes de {source}: {loop}.",
+      "asserts": "several sections play another section's chords again, in order",
+      "requires": [
+        "loop",
+        "sections",
+        "source"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.many.01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "diatonic.repeat-many.01",
+      "kind": "diatonic",
+      "variant": "repeat-many",
+      "text": "{Sections} repiten los acordes de {source}: {loop}.",
+      "asserts": "several sections play another section's chords again, all in the key",
+      "requires": [
+        "loop",
+        "sections",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 diatonic.repeat-many.01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-up.p01",
+      "kind": "repeat",
+      "variant": "transposed-up",
+      "text": "{Section} retoma {sourceChords} de {source}, {interval} más arriba: {lifted}.",
+      "asserts": "a section plays an earlier one's chords moved up",
+      "requires": [
+        "interval",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-up.p01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-up.p02",
+      "kind": "repeat",
+      "variant": "transposed-up",
+      "text": "{Section} retoma {sourceChords} de {source}, {interval} más arriba: {lifted}, todos fuera de la tonalidad.",
+      "asserts": "a section plays an earlier one's chords moved up, every one outside the key",
+      "requires": [
+        "interval",
+        "liftOutside",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-up.p02; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-down.p01",
+      "kind": "repeat",
+      "variant": "transposed-down",
+      "text": "{Section} retoma {sourceChords} de {source}, {interval} más abajo: {lifted}.",
+      "asserts": "a section plays an earlier one's chords moved down",
+      "requires": [
+        "interval",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-down.p01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "repeat.transposed-down.p02",
+      "kind": "repeat",
+      "variant": "transposed-down",
+      "text": "{Section} retoma {sourceChords} de {source}, {interval} más abajo: {lifted}, todos fuera de la tonalidad.",
+      "asserts": "a section plays an earlier one's chords moved down, every one outside the key",
+      "requires": [
+        "interval",
+        "liftOutside",
+        "lifted",
+        "section",
+        "source",
+        "sourceChords"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 repeat.transposed-down.p02; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j01",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{Chord} es la tonalidad menor saltándose su propia regla: su acorde natural aquí sería {keyChord}, pero {chord} sube {changedFrom} a {leadingTone}, {leadingInterval} por debajo de {tonic}, y esa sola nota hace que la vuelta a {next} suene a llegada y no a deriva.",
+      "asserts": "the chord is the raised v of a minor key, its third a semitone under the tonic, and the tonic follows",
+      "requires": [
+        "changedFrom",
+        "chord",
+        "homeNext",
+        "keyChord",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j02",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "El {keyChord} natural de la tonalidad haría muy blanda la vuelta a {next}; {chord} pone {leadingTone} {leadingInterval} por debajo de {tonic} y convierte ese paso en un tirón.",
+      "asserts": "the raised v, set against the key's own minor v, with the tonic following",
+      "requires": [
+        "chord",
+        "homeNext",
+        "keyChord",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j02; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j03",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{Chord} le da a la tonalidad menor el tirón que le falta: {leadingTone}, {leadingInterval} por debajo de {tonic}, casi obliga a pasar a {next}.",
+      "asserts": "the raised v's leading tone, the tonic following",
+      "requires": [
+        "chord",
+        "homeNext",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j03; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.minor-dominant.j04",
+      "kind": "what",
+      "variant": "minor-dominant",
+      "text": "{Chord} lleva el tirón más fuerte hacia la tónica, {leadingTone} {leadingInterval} por debajo de {tonic}, y la canción lo gasta en {next}.",
+      "asserts": "the raised v's leading tone, and a chord other than the tonic following",
+      "requires": [
+        "awayNext",
+        "chord",
+        "leadingInterval",
+        "leadingTone",
+        "next",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.minor-dominant.j04; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "opinion.chromatic-slide.01",
+      "kind": "opinion",
+      "variant": "chromatic-slide",
+      "text": "{Chord}, {next}, {afterNext}: cada fundamental {interval} por debajo de la anterior, así que la sección se desliza hasta la tónica en vez de llegar empujada por una cadencia.",
+      "asserts": "three chords whose roots fall a semitone at a time into the tonic",
+      "requires": [
+        "afterNext",
+        "chord",
+        "interval",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.chromatic-slide.01; no Spanish reader has checked it",
+      "factKey": "chromatic-slide",
+      "reuse": true
+    },
+    {
+      "id": "what.modal-interchange.j01",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{Chord} es el {keyChord} de la tonalidad con {changedFrom} bajado a {changedNotes}, una sombra prestada de {source}: la misma fundamental, un color más oscuro y ningún cambio de tonalidad.",
+      "asserts": "a chord of the key with one note lowered, read as borrowed from the named parallel mode",
+      "requires": [
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "darker",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j02",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "Donde la tonalidad espera {keyChord}, la canción toca {chord}: {changedNotes} en lugar de {changedFrom} oscurece el momento, como lo haría {source}, sin dejar la tónica.",
+      "asserts": "a chord of the key with one note lowered, read as borrowed from the named parallel mode",
+      "requires": [
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "darker",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j03",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{Chord} es el {keyChord} de la tonalidad con {changedFrom} subido a {changedNotes}, un brillo prestado de {source}: la misma fundamental, un color más claro y ningún cambio de tonalidad.",
+      "asserts": "a chord of the key with one note raised, read as borrowed from the named parallel mode",
+      "requires": [
+        "brighter",
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j03; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j04",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "Donde la tonalidad espera {keyChord}, la canción toca {chord}: {changedNotes} en lugar de {changedFrom} deja entrar la luz, como lo haría {source}, sin dejar la tónica.",
+      "asserts": "a chord of the key with one note raised, read as borrowed from the named parallel mode",
+      "requires": [
+        "brighter",
+        "changedFrom",
+        "changedNotes",
+        "chord",
+        "keyChord",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j04; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.secondary-dominant.j01",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{Chord} le presta a {targetChord}, por un momento, el tirón de la dominante: su {leanTone} está {leanInterval} por debajo de {leanTo}, así que {targetChord} llega como una pequeña vuelta a casa.",
+      "asserts": "a dominant of a degree of the key, its third resolving up a semitone to the target, which follows",
+      "requires": [
+        "chord",
+        "leanInterval",
+        "leanTo",
+        "leanTone",
+        "targetChord",
+        "targetFollows"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.secondary-dominant.j02",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{Chord} hace que {targetChord} suene a destino y no a simple acorde siguiente: por un instante, la canción lo trata como tónica.",
+      "asserts": "a dominant of a degree of the key, the target following",
+      "requires": [
+        "chord",
+        "targetChord",
+        "targetFollows"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.secondary-dominant.j03",
+      "kind": "what",
+      "variant": "secondary-dominant",
+      "text": "{Chord} se inclina hacia {targetChord} como para convertirlo en un breve punto de reposo.",
+      "asserts": "a dominant of a degree of the key whose target does not follow",
+      "requires": [
+        "chord",
+        "targetAway",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.secondary-dominant.j03; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.tritone-sub.j01",
+      "kind": "what",
+      "variant": "tritone-sub",
+      "text": "{Chord} hace el trabajo de la dominante desde un ángulo inesperado, un camino más resbaladizo hacia {next} que el obvio.",
+      "asserts": "a tritone substitute for the dominant of the next chord",
+      "requires": [
+        "chord",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.tritone-sub.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.outside-key.j01",
+      "kind": "what",
+      "variant": "outside-key",
+      "text": "{Chord} trae {outsideNotes}, fuera de la tonalidad, y destaca sobre todos los acordes que lo rodean.",
+      "asserts": "the chord has notes outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.outside-key.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.outside-key.j02",
+      "kind": "what",
+      "variant": "outside-key",
+      "text": "Nada en la tonalidad explica {chord}: trae {outsideNotes} de fuera, y esa extrañeza es su color.",
+      "asserts": "the chord has notes outside the key",
+      "requires": [
+        "chord",
+        "outsideNotes"
+      ],
+      "certainty": "observed",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.outside-key.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:four-chord-loop.j01",
+      "kind": "what",
+      "variant": "move:four-chord-loop",
+      "text": "{Section} gira sobre {loop}, {loopCount} acordes sin principio ni fin: suena a un largo aliento más que a una frase que termina.",
+      "asserts": "a four-chord loop going round the section",
+      "requires": [
+        "loop",
+        "loopCount",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:four-chord-loop.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:four-chord-loop.j02",
+      "kind": "what",
+      "variant": "move:four-chord-loop",
+      "text": "{Section} es {loop} en bucle: {loopCount} acordes que se pasan el relevo sin llegar nunca, y por eso el bucle puede sostener toda la sección.",
+      "asserts": "a four-chord loop going round the section",
+      "requires": [
+        "loop",
+        "loopCount",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:four-chord-loop.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:three-chords.j01",
+      "kind": "what",
+      "variant": "move:three-chords",
+      "text": "{Section} se queda con I, IV y V de principio a fin ({chordList}), el armazón más antiguo que hay: sencillo a propósito, para que nada estorbe.",
+      "asserts": "the section uses only the key's I, IV and V",
+      "requires": [
+        "chordList",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:three-chords.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:relative-minor.j01",
+      "kind": "what",
+      "variant": "move:relative-minor",
+      "text": "{Section} vuelve una y otra vez a {chord}, el {numeral}: el gemelo oscuro de la tonalidad, que le da su sombra a una canción mayor.",
+      "asserts": "the section dwells on vi",
+      "requires": [
+        "chord",
+        "numeral",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:relative-minor.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:two-five-one.j01",
+      "kind": "what",
+      "variant": "move:two-five-one",
+      "text": "{Run}: ii, V, I, el camino de vuelta más transitado que existe, y {section} lo toma.",
+      "asserts": "a ii, V, I run into the home chord",
+      "requires": [
+        "run",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:two-five-one.j01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.move:amen-ending.j01",
+      "kind": "what",
+      "variant": "move:amen-ending",
+      "text": "{Prev} a {chord} ({prevNumeral} a {numeral}) es la vuelta suave, la cadencia «amén»: nada tira, todo se posa.",
+      "asserts": "a plagal close, IV to I",
+      "requires": [
+        "chord",
+        "numeral",
+        "prev",
+        "prevNumeral"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:amen-ending.j01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.move:amen-ending.j02",
+      "kind": "what",
+      "variant": "move:amen-ending",
+      "text": "{Section} vuelve a casa por {prev} a {chord} ({prevNumeral} a {numeral}), la suave cadencia «amén» en lugar del empuje de una dominante.",
+      "asserts": "a plagal close, IV to I, at a phrase end",
+      "requires": [
+        "chord",
+        "numeral",
+        "prev",
+        "prevNumeral",
+        "section"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:amen-ending.j02; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "what.move:deceptive-cadence.j01",
+      "kind": "what",
+      "variant": "move:deceptive-cadence",
+      "text": "{Chord} llega donde se esperaba la tónica: la canción promete la vuelta y luego se aparta.",
+      "asserts": "a deceptive cadence, V to vi",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:deceptive-cadence.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:key-lift.j01",
+      "kind": "what",
+      "variant": "move:key-lift",
+      "text": "{Chord} vuelve a lanzar el bucle más arriba, el truco más viejo para levantar un último estribillo.",
+      "asserts": "the loop restarts transposed up",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:key-lift.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:borrowed-iv.j01",
+      "kind": "what",
+      "variant": "move:borrowed-iv",
+      "text": "{Chord} es el iv de la tonalidad pasado a menor, prestado del menor homónimo: el acorde agridulce, un momento de sombra antes de la vuelta.",
+      "asserts": "a minor iv in a major key",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:borrowed-iv.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:flat-seven.j01",
+      "kind": "what",
+      "variant": "move:flat-seven",
+      "text": "{Chord} es el ♭VII, un acorde prestado que vuelve a la tónica sin sensible que tire: el sonido de mucho rock.",
+      "asserts": "a major chord on the lowered seventh",
+      "requires": [
+        "chord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:flat-seven.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.move:secondary-dominant.j01",
+      "kind": "what",
+      "variant": "move:secondary-dominant",
+      "text": "{Chord} apunta la canción hacia {targetChord} como si fuera la tónica, por un momento.",
+      "asserts": "a secondary dominant toward the target",
+      "requires": [
+        "chord",
+        "targetChord"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.move:secondary-dominant.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.two.j01",
+      "kind": "reading",
+      "variant": "two",
+      "text": "{Chord} se oye de dos maneras, como {reading1} o como {reading2}, y esa duda forma parte de su color.",
+      "asserts": "the chord has two readings",
+      "requires": [
+        "chord",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.two.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.two.j02",
+      "kind": "reading",
+      "variant": "two",
+      "text": "Oído como {reading1} o como {reading2}, {chord} deja abiertas sus opciones hasta que llega {next}.",
+      "asserts": "the chord has two readings; the next chord is named",
+      "requires": [
+        "chord",
+        "next",
+        "reading1",
+        "reading2"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.two.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "reading.lean-resolves.j01",
+      "kind": "reading",
+      "variant": "lean-resolves",
+      "text": "Ya se oiga {chord} como {reading1} o como {reading2}, su {leanTone} quiere {leanTo}, y {targetChord} se lo da exactamente.",
+      "asserts": "two readings, the leaning tone resolving as the target follows",
+      "requires": [
+        "chord",
+        "leanTo",
+        "leanTone",
+        "reading1",
+        "reading2",
+        "targetChord"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 reading.lean-resolves.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "opinion.whole-tone-slide.j01",
+      "kind": "opinion",
+      "variant": "whole-tone-slide",
+      "text": "{Chord} a {next}: las fundamentales se mueven {interval} {direction}, los dos acordes fuera de la tonalidad, un paso al lado que rechaza el camino obvio hacia la tónica.",
+      "asserts": "two outside chords a whole tone apart in a row",
+      "requires": [
+        "chord",
+        "direction",
+        "interval",
+        "next"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.whole-tone-slide.j01; no Spanish reader has checked it",
+      "factKey": "whole-tone-slide"
+    },
+    {
+      "id": "opinion.chorus-avoids-tonic.j01",
+      "kind": "opinion",
+      "variant": "chorus-avoids-tonic",
+      "text": "{Section} nunca se posa en el acorde de {tonic}: de ahí ese impulso hacia delante, sin descanso.",
+      "asserts": "the chorus has no tonic chord",
+      "requires": [
+        "section",
+        "tonic"
+      ],
+      "certainty": "interpretation",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 opinion.chorus-avoids-tonic.j01; no Spanish reader has checked it",
+      "factKey": "chorus-avoids-tonic"
+    },
+    {
+      "id": "diatonic.chord.j01",
+      "kind": "diatonic",
+      "variant": "chord",
+      "text": "{Chord} es {role}.",
+      "asserts": "the chord is in the key; its harmonic function",
+      "requires": [
+        "chord",
+        "role"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 diatonic.chord.j01; no Spanish reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "motion.up.j01",
+      "kind": "motion",
+      "variant": "up",
+      "text": "De {chord} a {next}, {from} pasa {interval} {direction}, hasta {to}: el cambio suena ligado y no como un salto.",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.up.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "motion.up.j02",
+      "kind": "motion",
+      "variant": "up",
+      "text": "El {from} de {chord} sube {interval} hasta {to} cuando llega {next}, el pasito que suelda los acordes.",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.up.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "motion.down.j01",
+      "kind": "motion",
+      "variant": "down",
+      "text": "De {chord} a {next}, {from} se posa {interval} {direction}, en {to}: los acordes cambian, la línea apenas se mueve.",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "direction",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.down.j01; no Spanish reader has checked it"
+    },
+    {
+      "id": "motion.down.j02",
+      "kind": "motion",
+      "variant": "down",
+      "text": "Cuando llega {next}, el {from} de {chord} baja {interval} hasta {to}: por eso el cambio se siente tan suave.",
+      "asserts": "a chord tone moves by step into the next chord",
+      "requires": [
+        "chord",
+        "from",
+        "interval",
+        "next",
+        "to"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 motion.down.j02; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j05",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{Chord} ({numeral}) es prestado de {source}, sobre una fundamental que la tonalidad no tiene: con {outsideNotes}, la sección se vuelve más oscura y más amplia de lo que permiten los acordes de la tonalidad.",
+      "asserts": "a chord on a lowered root, borrowed from the named parallel mode",
+      "requires": [
+        "chord",
+        "flatRoot",
+        "numeral",
+        "outsideNotes",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j05; no Spanish reader has checked it"
+    },
+    {
+      "id": "what.modal-interchange.j06",
+      "kind": "what",
+      "variant": "modal-interchange",
+      "text": "{Chord} ({numeral}) viene de {source}, sobre una fundamental que la tonalidad no tiene, y oscurece el momento sin cambiar de tonalidad.",
+      "asserts": "a chord on a lowered root, borrowed from the named parallel mode",
+      "requires": [
+        "chord",
+        "flatRoot",
+        "numeral",
+        "source"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "phase 92: written by a model from en-7 what.modal-interchange.j06; no Spanish reader has checked it"
+    },
+    {
+      "id": "diatonic.fold.01",
+      "kind": "diatonic",
+      "variant": "fold",
+      "text": "{Sections} se quedan dentro de la tonalidad.",
+      "asserts": "several sections stay in the key, said once",
+      "requires": [
+        "sections"
+      ],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "new 2026-11-06 (D531): written by a model; no native reader has checked it",
+      "reuse": true
+    },
+    {
+      "id": "diatonic.fold-all.01",
+      "kind": "diatonic",
+      "variant": "fold-all",
+      "text": "Todos los acordes de la canción son de la tonalidad.",
+      "asserts": "no section of the song leaves the key, said once",
+      "requires": [],
+      "certainty": "derived",
+      "reviewed": false,
+      "review": "new 2026-11-06 (D531): written by a model; no native reader has checked it",
+      "reuse": true
+    }
+  ]
+}

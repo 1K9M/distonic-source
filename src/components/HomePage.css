@@ -1,0 +1,48 @@
+.home-page{background:#0b0e12;color:#e6ebf5;height:100%;overflow-y:auto;overflow-x:clip;font-family:ui-sans-serif,system-ui,sans-serif;color-scheme:dark}
+.home-page *{box-sizing:border-box}
+.home-inner{max-width:1200px;margin:0 auto;padding:28px 36px 35px}
+.home-nav{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #293b32;padding-bottom:20px;margin-bottom:55px}
+.home-page a{color:#a7b9ae;text-decoration:none}
+.home-page a:hover{text-decoration:underline}
+.home-page .home-brand{color:#e6ebf5;font-size:21px;font-weight:600;letter-spacing:-.6px}
+.home-brand span{color:#8ce1ad}
+.home-nav>div{display:flex;gap:24px;font-size:14px}
+.home-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center}
+.home-kicker{font:12px/1.6 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8ce1ad;margin:0 0 16px}
+.home-page h1{font-size:clamp(36px,4.5vw,56px);line-height:1.08;letter-spacing:-1.8px;font-weight:500;margin:0 0 22px;text-wrap:balance}
+.home-lead{font-size:17px;line-height:1.65;color:#a7b9ae;margin:0 0 24px;max-width:540px}
+.home-sheet{background:#111a22;border-left:2px solid #8ce1ad;border-radius:0 7px 7px 0;padding:15px 18px;margin-bottom:22px}
+.home-sheet pre{font:13px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#a7b9ae;margin:0}
+.home-section{display:block;font-size:11px;margin-bottom:8px}
+.home-symbols{color:#8ce1ad;font-weight:500}
+.home-sheet p{font-size:12px;color:#a7b9ae;margin:8px 0 0}
+.home-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.home-page button{cursor:pointer}
+.home-button{border:1px solid #293b32;border-radius:6px;padding:12px 16px;min-height:44px;background:#111a22;color:#e6ebf5;font:500 14px/1.5 ui-sans-serif,system-ui,sans-serif}
+.home-button:hover{border-color:#8ce1ad}
+.home-primary{background:#8ce1ad;border-color:#8ce1ad;color:#102217}
+.home-primary:hover{background:#a2edbf}
+.home-page button:focus-visible,.home-page a:focus-visible{outline:2px solid #8ce1ad;outline-offset:4px}
+.home-proof{font-size:12px;line-height:1.6;color:#a7b9ae;margin:16px 0 0}
+.home-demo{min-width:0;background:#111a22;border:1px solid #293b32;border-radius:12px;padding:26px}
+.home-caption{font-size:12px;color:#a7b9ae;margin:0 0 18px}
+.home-page h2{font-size:21px;line-height:1.4;letter-spacing:-.4px;font-weight:500;margin:0 0 20px}
+.home-chords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+.home-chords button{background:#0b0e12;border:1px solid #293b32;border-radius:7px;color:#e6ebf5;min-height:84px;padding:12px 4px}
+.home-chords button>span{font:500 24px/1.4 ui-monospace,monospace}
+.home-chords small{display:block;font:12px/1.5 ui-monospace,monospace;color:#a7b9ae;margin-top:7px;overflow-wrap:anywhere}
+.home-chords button[aria-pressed=true]{border-color:#8ce1ad;background:#172c22}
+.home-answer{border-top:1px solid #293b32;padding-top:18px;min-height:155px}
+.home-answer h3{font-size:15px;line-height:1.5;font-weight:500;margin:0 0 10px}
+.home-answer p{font-size:14px;line-height:1.75;color:#a7b9ae;margin:0}
+.home-benefits{display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid #293b32;margin-top:50px;padding-top:22px;font-size:13px;color:#a7b9ae}
+.home-examples{margin-top:42px}
+.home-examples h2{font-size:16px}
+.home-examples>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-examples button{text-align:left;border:1px solid #293b32;border-radius:7px;background:#111a22;padding:15px;color:#e6ebf5}
+.home-examples button:hover{border-color:#8ce1ad}
+.home-examples button span,.home-examples button small{display:block;font-size:14px;line-height:1.6}
+.home-examples button small{font-size:12px;color:#a7b9ae}
+.home-page footer{display:flex;justify-content:space-between;margin-top:35px;padding-top:20px;border-top:1px solid #293b32;color:#a7b9ae;font-size:12px}
+@media(max-width:760px){.home-inner{padding:22px 20px 30px}.home-nav{margin-bottom:34px}.home-nav>div{gap:17px;font-size:13px}.home-hero{grid-template-columns:1fr;gap:30px}.home-page h1{font-size:40px;letter-spacing:-1.2px}.home-lead{font-size:16px}.home-demo{padding:22px}.home-benefits{margin-top:30px;gap:14px}.home-answer{min-height:135px}.home-examples>div{grid-template-columns:1fr}.home-page h2{font-size:20px}}
+@media(max-width:360px){.home-inner{padding-inline:16px}.home-page h1{font-size:35px}.home-nav>div{gap:12px}.home-demo{padding:17px}.home-chords{gap:5px}.home-chords small{font-size:11px}}

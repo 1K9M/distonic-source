@@ -1,0 +1,66 @@
+{
+ "id": "01-success-plain",
+ "tool": "analyse_chord_chart",
+ "purpose": "A plain I–IV–V chart in C with no headers: one implicit section, C major, perfect cadences at the two line ends where G goes to C, nothing outside the key.",
+ "arguments": {
+  "chart": "C  F  G  C\nC  Am F  G\nC  F  G  C"
+ },
+ "expect": {
+  "ok": true,
+  "match": {
+   "schema_version": "1.0",
+   "status": "ok",
+   "home": {
+    "selected": {
+     "tonic": "C",
+     "mode": "ionian"
+    },
+    "source": "detected",
+    "certainty": "tentative",
+    "selection": "whole_chart_scorer",
+    "override_scope": null
+   },
+   "input_summary": {
+    "section_count": 1,
+    "parsed_chord_count": 12,
+    "unread_line_numbers": []
+   },
+   "sections": [
+    {
+     "index": 0,
+     "label": "Song",
+     "chord_count": 12,
+     "centre_relation": "home"
+    }
+   ],
+   "detail_window": {
+    "detail": "summary",
+    "complete": false,
+    "total_occurrences": 12
+   }
+  },
+  "facts_include": [
+   {
+    "type": "cadence",
+    "kind": "perfect",
+    "from_symbol": "G",
+    "to_symbol": "C",
+    "where": [
+     {
+      "section_index": 0,
+      "chord_indices": [
+       3,
+       11
+      ]
+     }
+    ],
+    "statement": "Song (section 1), chords 3–4 and 11–12: G → C (V–I) ends a phrase with a perfect cadence in C major (Ionian)."
+   }
+  ],
+  "facts_exclude": [
+   {
+    "type": "outside_chord"
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "2026-09-06-ii-v-i-approach-missed",
+  "reported": "2026-09-06",
+  "note": "Says G Aeolian. Gm7 C7 F7 Bb is a ii-V-I into Bb; the approach chords were read as the key.",
+  "source": "RS200 corpus. Was still failing after the opensOnTonic work; fixed by the first-chord prior's relative-minor guard, which is this shape exactly \u2014 the sheet opens on Gm and Bb is its relative major.",
+  "sheet": "[Verse]\nGm7  C7   F7   Bb\nGm   Bb7  Eb   Bb",
+  "expect": {
+    "key": "Bb Ionian"
+  },
+  "status": "fixed"
+}

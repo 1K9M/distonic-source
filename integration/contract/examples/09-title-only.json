@@ -1,0 +1,17 @@
+{
+ "id": "09-title-only",
+ "tool": "analyse_chord_chart",
+ "purpose": "A title with no chords is not looked up: the answer asks for the chords.",
+ "arguments": {
+  "chart": "Lorem Ipsum Dolor by The Sit Amets",
+  "title": "Lorem Ipsum Dolor"
+ },
+ "expect": {
+  "ok": false,
+  "error": {
+   "code": "NO_READABLE_CHORDS",
+   "retry": "supply_chart"
+  },
+  "message_includes": "does not look songs up"
+ }
+}

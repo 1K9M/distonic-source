@@ -1,0 +1,45 @@
+{
+ "id": "04-repeated-sections",
+ "tool": "analyse_chord_chart",
+ "purpose": "Verse, Chorus, Verse, Chorus with identical repeats: four sections, each addressed by its own index, the second of each label counted 2 and pointing at the first.",
+ "arguments": {
+  "chart": "[Verse]\nG  D  Em  C\n[Chorus]\nC  G  D  D\n[Verse]\nG  D  Em  C\n[Chorus]\nC  G  D  D"
+ },
+ "expect": {
+  "ok": true,
+  "match": {
+   "sections": [
+    {
+     "index": 0,
+     "label": "Verse",
+     "label_occurrence": 1,
+     "repeat_of_index": null,
+     "symbols": [
+      "G",
+      "D",
+      "Em",
+      "C"
+     ]
+    },
+    {
+     "index": 1,
+     "label": "Chorus",
+     "label_occurrence": 1,
+     "repeat_of_index": null
+    },
+    {
+     "index": 2,
+     "label": "Verse",
+     "label_occurrence": 2,
+     "repeat_of_index": 0
+    },
+    {
+     "index": 3,
+     "label": "Chorus",
+     "label_occurrence": 2,
+     "repeat_of_index": 1
+    }
+   ]
+  }
+ }
+}

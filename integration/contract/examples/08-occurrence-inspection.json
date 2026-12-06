@@ -1,0 +1,68 @@
+{
+ "id": "08-occurrence-inspection",
+ "tool": "inspect_chord_occurrence",
+ "purpose": "E7 in C major, followed by Am: its notes from the symbol, a secondary dominant of vi that does resolve, read in C major, with the theory note about voice-leading.",
+ "arguments": {
+  "chart": "[Verse]\nC    E7   Am   F\nC    G    C    C",
+  "section_index": 0,
+  "chord_index_in_section": 1
+ },
+ "expect": {
+  "ok": true,
+  "match": {
+   "symbol": "E7",
+   "address": {
+    "section_index": 0,
+    "chord_index_in_section": 1
+   },
+   "section": {
+    "label": "Verse",
+    "label_occurrence": 1
+   },
+   "symbol_facts": {
+    "tones": [
+     "E",
+     "G#",
+     "B",
+     "D"
+    ],
+    "quality_stated": true
+   },
+   "role": {
+    "read_in": {
+     "name": "C major (Ionian)"
+    },
+    "relationship": "secondary-dominant",
+    "target": "vi",
+    "is_diatonic": false,
+    "resolves_to_target": true
+   },
+   "context": {
+    "previous": {
+     "symbol": "C"
+    },
+    "next": {
+     "symbol": "Am",
+     "address": {
+      "section_index": 0,
+      "chord_index_in_section": 2
+     }
+    }
+   }
+  },
+  "facts_include": [
+   {
+    "type": "outside_chord",
+    "symbol": "E7",
+    "where": [
+     {
+      "section_index": 0,
+      "chord_indices": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

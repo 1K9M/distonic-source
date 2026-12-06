@@ -1,0 +1,39 @@
+{
+ "id": "02-ambiguity-relative",
+ "tool": "analyse_chord_chart",
+ "purpose": "Am F C G throughout: the relative pair A minor / C major share every note. Whatever home is chosen must be one of the two, stated as tentative, and a doubt must surface in one of the contract's three forms: CHOSEN_BY_RULE (a rule, not the scorer's margin, chose the key; D496), CLOSE_ALTERNATIVE (D497), or a passage in two keys naming the pair. No number is given for how sure.",
+ "arguments": {
+  "chart": "[Verse]\nAm  F  C  G\nAm  F  C  G\n[Chorus]\nAm  F  C  G\nAm  F  C  G"
+ },
+ "expect": {
+  "ok": true,
+  "match": {
+   "home": {
+    "certainty": "tentative",
+    "source": "detected"
+   }
+  },
+  "one_of": {
+   "home.selected.name": [
+    "A minor (Aeolian)",
+    "C major (Ionian)"
+   ]
+  },
+  "any_of": [
+   {
+    "doubt": "CHOSEN_BY_RULE"
+   },
+   {
+    "doubt": "CLOSE_ALTERNATIVE"
+   },
+   {
+    "fact": {
+     "type": "ambiguous_span",
+     "relation": "relative"
+    }
+   }
+  ],
+  "no_numbers_except_integers": true
+ },
+ "revision": "2026-10-06: first written with only CLOSE_ALTERNATIVE or a relative span as acceptable doubts. Run, the doubt surfaced as CHOSEN_BY_RULE (A minor chosen from the opening chord; the app's key picker shows 'Low · Chosen from the opening chord'). The expectation was too narrow, not the result wrong: CHOSEN_BY_RULE added, nothing else changed."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "example-schema-only",
+  "artist": "Example",
+  "title": "Schema Example",
+  "genre": "rock",
+  "input": { "format": "ug", "capo": 0, "file": null },
+  "truth": {
+    "song_key": { "pc": 7, "mode": "ionian" },
+    "sections": [
+      { "name": "Verse", "key": { "pc": 7, "mode": "ionian" }, "modulation": "none" },
+      { "name": "Bridge", "key": { "pc": 0, "mode": "ionian" }, "modulation": "pivot", "pivot_chord": "Dm" }
+    ],
+    "chords": [
+      { "section": "Verse", "chord": "Bm", "numeral": "iii", "relationship": "diatonic" },
+      {
+        "section": "Verse",
+        "chord": "B",
+        "numeral": "III",
+        "relationship": "secondary_dominant",
+        "device": "V/vi",
+        "why": "tonicises_target"
+      }
+    ]
+  },
+  "sources": [{ "ref": "Schema example — not a real analysis" }]
+}

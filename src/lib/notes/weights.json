@@ -1,0 +1,17 @@
+{
+  "version": "2",
+  "note": "Ranker weights (notes/rank.ts). The offline loop may propose changes here; the interesting-moments scores themselves are interest.ts's and are not re-scored.",
+  "moment": 1.0,
+  "type": {
+    "relationship": 1.0,
+    "outside": 0.9,
+    "uncommon": 0.6,
+    "pivot": 0.8,
+    "ambiguous": 0.5
+  },
+  "path": { "base": 2.0, "perChord": 0.9, "closed": 1.5, "outside": 1.5, "respelled": 1.0 },
+  "cadence": { "perfect": 2.5, "plagal": 3.0, "deceptive": 4.5 },
+  "cadenceHeld": true,
+  "cadenceNote": "Held by the owner's review (2026-09-29) until the engine's phrase-boundary definition is written; a chart row is not a phrase.",
+  "supporters": 2
+}

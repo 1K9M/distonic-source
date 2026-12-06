@@ -1,0 +1,3444 @@
+{
+ "schema_version": "1.0",
+ "limits": {
+  "chartBytes": 65536,
+  "occurrences": 512,
+  "sections": 32,
+  "titleChars": 200,
+  "detailWindow": 32
+ },
+ "inputs": {
+  "analyse_chord_chart": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "chart": {
+     "type": "string",
+     "maxLength": 65536,
+     "description": "The chart as supplied: chord lines (over lyrics or not) or ChordPro [C], with optional [Verse] headers."
+    },
+    "title": {
+     "description": "A label only; never looked up.",
+     "type": "string",
+     "maxLength": 200
+    },
+    "artist": {
+     "description": "A label only; never looked up.",
+     "type": "string",
+     "maxLength": 200
+    },
+    "key_override": {
+     "type": "object",
+     "properties": {
+      "tonic": {
+       "type": "string",
+       "pattern": "^[A-G][#b]?$",
+       "description": "e.g. A, F#, Bb (ASCII # and b)."
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "ionian",
+        "dorian",
+        "phrygian",
+        "lydian",
+        "mixolydian",
+        "aeolian",
+        "locrian",
+        "major",
+        "minor"
+       ],
+       "description": "major = ionian, minor = aeolian."
+      }
+     },
+     "required": [
+      "tonic",
+      "mode"
+     ],
+     "additionalProperties": false,
+     "description": "A key the user asked to assume: the home, and every section without a key of its own."
+    },
+    "detail": {
+     "default": "summary",
+     "description": "full: adds per-chord readings, a page at a time.",
+     "type": "string",
+     "enum": [
+      "summary",
+      "full"
+     ]
+    },
+    "occurrence_offset": {
+     "default": 0,
+     "description": "First chord of the page (0-based, playing order).",
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "chart"
+   ],
+   "additionalProperties": false
+  },
+  "inspect_chord_occurrence": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "chart": {
+     "type": "string",
+     "maxLength": 65536,
+     "description": "The chart as supplied: chord lines (over lyrics or not) or ChordPro [C], with optional [Verse] headers."
+    },
+    "key_override": {
+     "type": "object",
+     "properties": {
+      "tonic": {
+       "type": "string",
+       "pattern": "^[A-G][#b]?$",
+       "description": "e.g. A, F#, Bb (ASCII # and b)."
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "ionian",
+        "dorian",
+        "phrygian",
+        "lydian",
+        "mixolydian",
+        "aeolian",
+        "locrian",
+        "major",
+        "minor"
+       ],
+       "description": "major = ionian, minor = aeolian."
+      }
+     },
+     "required": [
+      "tonic",
+      "mode"
+     ],
+     "additionalProperties": false,
+     "description": "A key the user asked to assume: the home, and every section without a key of its own."
+    },
+    "section_index": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991,
+     "description": "0-based, as in sections[].index."
+    },
+    "chord_index_in_section": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991,
+     "description": "0-based, within the section."
+    }
+   },
+   "required": [
+    "chart",
+    "section_index",
+    "chord_index_in_section"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "results": {
+  "analyse_chord_chart": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "schema_version": {
+     "type": "string",
+     "const": "1.0"
+    },
+    "engine_version": {
+     "type": "string"
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "partial",
+      "insufficient_evidence"
+     ]
+    },
+    "scope": {
+     "type": "object",
+     "properties": {
+      "input_kind": {
+       "type": "string",
+       "const": "chord_chart"
+      },
+      "melody_available": {
+       "type": "boolean",
+       "const": false
+      },
+      "voicing_available": {
+       "type": "boolean",
+       "const": false
+      },
+      "timing_available": {
+       "type": "boolean",
+       "const": false
+      },
+      "lyrics_used": {
+       "type": "boolean",
+       "const": false
+      }
+     },
+     "required": [
+      "input_kind",
+      "melody_available",
+      "voicing_available",
+      "timing_available",
+      "lyrics_used"
+     ],
+     "additionalProperties": false
+    },
+    "input": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "artist": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "key_override": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "tonic": {
+           "type": "string"
+          },
+          "mode": {
+           "type": "string",
+           "enum": [
+            "ionian",
+            "dorian",
+            "phrygian",
+            "lydian",
+            "mixolydian",
+            "aeolian",
+            "locrian"
+           ]
+          },
+          "name": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "tonic",
+          "mode",
+          "name"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "title",
+      "artist",
+      "key_override"
+     ],
+     "additionalProperties": false
+    },
+    "input_summary": {
+     "type": "object",
+     "properties": {
+      "section_count": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "parsed_chord_count": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "distinct_symbol_count": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "unread_line_numbers": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       }
+      },
+      "text_line_count": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "no_chord_marker_count": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      }
+     },
+     "required": [
+      "section_count",
+      "parsed_chord_count",
+      "distinct_symbol_count",
+      "unread_line_numbers",
+      "text_line_count",
+      "no_chord_marker_count"
+     ],
+     "additionalProperties": false
+    },
+    "home": {
+     "type": "object",
+     "properties": {
+      "selected": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "tonic": {
+           "type": "string"
+          },
+          "mode": {
+           "type": "string",
+           "enum": [
+            "ionian",
+            "dorian",
+            "phrygian",
+            "lydian",
+            "mixolydian",
+            "aeolian",
+            "locrian"
+           ]
+          },
+          "name": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "tonic",
+          "mode",
+          "name"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "source": {
+       "type": "string",
+       "enum": [
+        "detected",
+        "user_override"
+       ]
+      },
+      "certainty": {
+       "type": "string",
+       "enum": [
+        "tentative",
+        "assumed",
+        "insufficient"
+       ]
+      },
+      "selection": {
+       "type": "string",
+       "enum": [
+        "whole_chart_scorer",
+        "section_vote",
+        "opening_chord",
+        "user_override",
+        "none"
+       ]
+      },
+      "selection_reason": {
+       "type": "string"
+      },
+      "doubts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "enum": [
+           "CHOSEN_BY_RULE",
+           "CLOSE_ALTERNATIVE"
+          ]
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "code",
+         "text"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "supporting_fact_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "alternatives": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "centre": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "rationale": {
+          "type": "string"
+         },
+         "supporting_fact_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "centre",
+         "rationale",
+         "supporting_fact_ids"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "override_scope": {
+       "anyOf": [
+        {
+         "type": "string",
+         "enum": [
+          "home_and_sections_without_own_key"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "detected_reading": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "centre": {
+           "type": "object",
+           "properties": {
+            "tonic": {
+             "type": "string"
+            },
+            "mode": {
+             "type": "string",
+             "enum": [
+              "ionian",
+              "dorian",
+              "phrygian",
+              "lydian",
+              "mixolydian",
+              "aeolian",
+              "locrian"
+             ]
+            },
+            "name": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "tonic",
+            "mode",
+            "name"
+           ],
+           "additionalProperties": false
+          },
+          "selection": {
+           "type": "string",
+           "enum": [
+            "whole_chart_scorer",
+            "section_vote",
+            "opening_chord",
+            "user_override",
+            "none"
+           ]
+          },
+          "supporting_fact_ids": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "centre",
+          "selection",
+          "supporting_fact_ids"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "selected",
+      "source",
+      "certainty",
+      "selection",
+      "selection_reason",
+      "doubts",
+      "supporting_fact_ids",
+      "alternatives",
+      "override_scope",
+      "detected_reading"
+     ],
+     "additionalProperties": false
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "index": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "label": {
+        "type": "string"
+       },
+       "label_occurrence": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "repeat_of_index": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "chord_count": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "symbols": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "centre": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "centre_relation": {
+        "anyOf": [
+         {
+          "type": "string",
+          "enum": [
+           "home",
+           "own_centre"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "centre_basis": {
+        "anyOf": [
+         {
+          "type": "string",
+          "enum": [
+           "own_evidence",
+           "inherited",
+           "assumed_key"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "fact_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "index",
+       "label",
+       "label_occurrence",
+       "repeat_of_index",
+       "chord_count",
+       "symbols",
+       "centre",
+       "centre_relation",
+       "centre_basis",
+       "fact_ids"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "home_evidence"
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "section_centre"
+         },
+         "section_index": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "centre": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "section_index",
+         "centre"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "outside_chord"
+         },
+         "symbol": {
+          "type": "string"
+         },
+         "numeral": {
+          "type": "string"
+         },
+         "read_in": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "relationship": {
+          "type": "string"
+         },
+         "outside_notes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "borrowed_from": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "target": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "symbol",
+         "numeral",
+         "read_in",
+         "relationship",
+         "outside_notes",
+         "borrowed_from",
+         "target"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "cadence"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "perfect",
+           "plagal",
+           "deceptive"
+          ]
+         },
+         "from_symbol": {
+          "type": "string"
+         },
+         "to_symbol": {
+          "type": "string"
+         },
+         "numerals": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "read_in": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "kind",
+         "from_symbol",
+         "to_symbol",
+         "numerals",
+         "read_in"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "pivot"
+         },
+         "symbol": {
+          "type": "string"
+         },
+         "from": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "to": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "from_numeral": {
+          "type": "string"
+         },
+         "to_numeral": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "symbol",
+         "from",
+         "to",
+         "from_numeral",
+         "to_numeral"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "quality_unstated"
+         },
+         "symbol": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "symbol"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "ambiguous_span"
+         },
+         "readings": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "object",
+            "properties": {
+             "tonic": {
+              "type": "string"
+             },
+             "mode": {
+              "type": "string",
+              "enum": [
+               "ionian",
+               "dorian",
+               "phrygian",
+               "lydian",
+               "mixolydian",
+               "aeolian",
+               "locrian"
+              ]
+             },
+             "name": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "tonic",
+             "mode",
+             "name"
+            ],
+            "additionalProperties": false
+           },
+           {
+            "type": "object",
+            "properties": {
+             "tonic": {
+              "type": "string"
+             },
+             "mode": {
+              "type": "string",
+              "enum": [
+               "ionian",
+               "dorian",
+               "phrygian",
+               "lydian",
+               "mixolydian",
+               "aeolian",
+               "locrian"
+              ]
+             },
+             "name": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "tonic",
+             "mode",
+             "name"
+            ],
+            "additionalProperties": false
+           }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "relation": {
+          "type": "string",
+          "enum": [
+           "relative",
+           "parallel",
+           "other"
+          ]
+         },
+         "shared_symbols": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "readings",
+         "relation",
+         "shared_symbols"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     }
+    },
+    "occurrences": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "address": {
+        "type": "object",
+        "properties": {
+         "section_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         },
+         "chord_index_in_section": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         }
+        },
+        "required": [
+         "section_index",
+         "chord_index_in_section"
+        ],
+        "additionalProperties": false
+       },
+       "ordinal": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "line_in_section": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "symbol": {
+        "type": "string"
+       },
+       "tones": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "quality_stated": {
+        "type": "boolean"
+       },
+       "read_in": {
+        "type": "object",
+        "properties": {
+         "tonic": {
+          "type": "string"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "ionian",
+           "dorian",
+           "phrygian",
+           "lydian",
+           "mixolydian",
+           "aeolian",
+           "locrian"
+          ]
+         },
+         "name": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "tonic",
+         "mode",
+         "name"
+        ],
+        "additionalProperties": false
+       },
+       "numeral": {
+        "type": "string"
+       },
+       "function": {
+        "type": "string"
+       },
+       "relationship": {
+        "type": "string"
+       },
+       "is_diatonic": {
+        "type": "boolean"
+       },
+       "outside_notes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "borrowed_from": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "target": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "cadence": {
+        "anyOf": [
+         {
+          "type": "string",
+          "enum": [
+           "perfect",
+           "plagal",
+           "deceptive"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "fact_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "address",
+       "ordinal",
+       "line_in_section",
+       "symbol",
+       "tones",
+       "quality_stated",
+       "read_in",
+       "numeral",
+       "function",
+       "relationship",
+       "is_diatonic",
+       "outside_notes",
+       "borrowed_from",
+       "target",
+       "cadence",
+       "fact_ids"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "detail_window": {
+     "type": "object",
+     "properties": {
+      "detail": {
+       "type": "string",
+       "enum": [
+        "summary",
+        "full"
+       ]
+      },
+      "from_ordinal": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "to_ordinal": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "total_occurrences": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "complete": {
+       "type": "boolean"
+      },
+      "next_offset": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": -9007199254740991,
+         "maximum": 9007199254740991
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "detail",
+      "from_ordinal",
+      "to_ordinal",
+      "total_occurrences",
+      "complete",
+      "next_offset"
+     ],
+     "additionalProperties": false
+    },
+    "limitations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string",
+        "enum": [
+         "CHART_ONLY",
+         "TITLE_NOT_USED",
+         "LYRICS_IGNORED",
+         "UNREAD_LINES",
+         "UNICODE_ACCIDENTALS",
+         "NO_CHORD_MARKERS_SKIPPED",
+         "QUALITY_UNSTATED",
+         "ASSUMED_KEY",
+         "SECTION_KEY_OVERRIDES_UNSUPPORTED"
+        ]
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "schema_version",
+    "engine_version",
+    "request_id",
+    "status",
+    "scope",
+    "input",
+    "input_summary",
+    "home",
+    "sections",
+    "facts",
+    "detail_window",
+    "limitations"
+   ],
+   "additionalProperties": false
+  },
+  "inspect_chord_occurrence": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "schema_version": {
+     "type": "string",
+     "const": "1.0"
+    },
+    "engine_version": {
+     "type": "string"
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "scope": {
+     "type": "object",
+     "properties": {
+      "input_kind": {
+       "type": "string",
+       "const": "chord_chart"
+      },
+      "melody_available": {
+       "type": "boolean",
+       "const": false
+      },
+      "voicing_available": {
+       "type": "boolean",
+       "const": false
+      },
+      "timing_available": {
+       "type": "boolean",
+       "const": false
+      },
+      "lyrics_used": {
+       "type": "boolean",
+       "const": false
+      }
+     },
+     "required": [
+      "input_kind",
+      "melody_available",
+      "voicing_available",
+      "timing_available",
+      "lyrics_used"
+     ],
+     "additionalProperties": false
+    },
+    "address": {
+     "type": "object",
+     "properties": {
+      "section_index": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      },
+      "chord_index_in_section": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "required": [
+      "section_index",
+      "chord_index_in_section"
+     ],
+     "additionalProperties": false
+    },
+    "ordinal": {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    },
+    "section": {
+     "type": "object",
+     "properties": {
+      "index": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "label": {
+       "type": "string"
+      },
+      "label_occurrence": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      }
+     },
+     "required": [
+      "index",
+      "label",
+      "label_occurrence"
+     ],
+     "additionalProperties": false
+    },
+    "line_in_section": {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    },
+    "symbol": {
+     "type": "string"
+    },
+    "symbol_facts": {
+     "type": "object",
+     "properties": {
+      "tones": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "quality_stated": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "tones",
+      "quality_stated"
+     ],
+     "additionalProperties": false
+    },
+    "role": {
+     "type": "object",
+     "properties": {
+      "read_in": {
+       "type": "object",
+       "properties": {
+        "tonic": {
+         "type": "string"
+        },
+        "mode": {
+         "type": "string",
+         "enum": [
+          "ionian",
+          "dorian",
+          "phrygian",
+          "lydian",
+          "mixolydian",
+          "aeolian",
+          "locrian"
+         ]
+        },
+        "name": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "tonic",
+        "mode",
+        "name"
+       ],
+       "additionalProperties": false
+      },
+      "read_in_basis": {
+       "type": "string",
+       "enum": [
+        "home",
+        "own_centre",
+        "assumed_key"
+       ]
+      },
+      "numeral": {
+       "type": "string"
+      },
+      "function": {
+       "type": "string"
+      },
+      "relationship": {
+       "type": "string"
+      },
+      "is_diatonic": {
+       "type": "boolean"
+      },
+      "outside_notes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "borrowed_from": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "target": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "resolves_to_target": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "read_in",
+      "read_in_basis",
+      "numeral",
+      "function",
+      "relationship",
+      "is_diatonic",
+      "outside_notes",
+      "borrowed_from",
+      "target",
+      "resolves_to_target"
+     ],
+     "additionalProperties": false
+    },
+    "context": {
+     "type": "object",
+     "properties": {
+      "previous": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "address": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_index_in_section": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_index_in_section"
+           ],
+           "additionalProperties": false
+          },
+          "symbol": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "address",
+          "symbol"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "next": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "address": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_index_in_section": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_index_in_section"
+           ],
+           "additionalProperties": false
+          },
+          "symbol": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "address",
+          "symbol"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "cadence_here": {
+       "anyOf": [
+        {
+         "type": "string",
+         "enum": [
+          "perfect",
+          "plagal",
+          "deceptive"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "pivot": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "from": {
+           "type": "object",
+           "properties": {
+            "tonic": {
+             "type": "string"
+            },
+            "mode": {
+             "type": "string",
+             "enum": [
+              "ionian",
+              "dorian",
+              "phrygian",
+              "lydian",
+              "mixolydian",
+              "aeolian",
+              "locrian"
+             ]
+            },
+            "name": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "tonic",
+            "mode",
+            "name"
+           ],
+           "additionalProperties": false
+          },
+          "to": {
+           "type": "object",
+           "properties": {
+            "tonic": {
+             "type": "string"
+            },
+            "mode": {
+             "type": "string",
+             "enum": [
+              "ionian",
+              "dorian",
+              "phrygian",
+              "lydian",
+              "mixolydian",
+              "aeolian",
+              "locrian"
+             ]
+            },
+            "name": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "tonic",
+            "mode",
+            "name"
+           ],
+           "additionalProperties": false
+          },
+          "from_numeral": {
+           "type": "string"
+          },
+          "to_numeral": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "from_numeral",
+          "to_numeral"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "previous",
+      "next",
+      "cadence_here",
+      "pivot"
+     ],
+     "additionalProperties": false
+    },
+    "voice_leading_options": {
+     "type": "object",
+     "properties": {
+      "to_next": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "semitones": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "respelled": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "from",
+         "to",
+         "semitones",
+         "respelled"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "to_next",
+      "note"
+     ],
+     "additionalProperties": false
+    },
+    "home": {
+     "type": "object",
+     "properties": {
+      "selected": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "tonic": {
+           "type": "string"
+          },
+          "mode": {
+           "type": "string",
+           "enum": [
+            "ionian",
+            "dorian",
+            "phrygian",
+            "lydian",
+            "mixolydian",
+            "aeolian",
+            "locrian"
+           ]
+          },
+          "name": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "tonic",
+          "mode",
+          "name"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "source": {
+       "type": "string",
+       "enum": [
+        "detected",
+        "user_override"
+       ]
+      },
+      "certainty": {
+       "type": "string",
+       "enum": [
+        "tentative",
+        "assumed",
+        "insufficient"
+       ]
+      }
+     },
+     "required": [
+      "selected",
+      "source",
+      "certainty"
+     ],
+     "additionalProperties": false
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "home_evidence"
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "section_centre"
+         },
+         "section_index": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "centre": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "section_index",
+         "centre"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "outside_chord"
+         },
+         "symbol": {
+          "type": "string"
+         },
+         "numeral": {
+          "type": "string"
+         },
+         "read_in": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "relationship": {
+          "type": "string"
+         },
+         "outside_notes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "borrowed_from": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "target": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "symbol",
+         "numeral",
+         "read_in",
+         "relationship",
+         "outside_notes",
+         "borrowed_from",
+         "target"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "cadence"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "perfect",
+           "plagal",
+           "deceptive"
+          ]
+         },
+         "from_symbol": {
+          "type": "string"
+         },
+         "to_symbol": {
+          "type": "string"
+         },
+         "numerals": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "read_in": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "kind",
+         "from_symbol",
+         "to_symbol",
+         "numerals",
+         "read_in"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "pivot"
+         },
+         "symbol": {
+          "type": "string"
+         },
+         "from": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "to": {
+          "type": "object",
+          "properties": {
+           "tonic": {
+            "type": "string"
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "ionian",
+             "dorian",
+             "phrygian",
+             "lydian",
+             "mixolydian",
+             "aeolian",
+             "locrian"
+            ]
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "tonic",
+           "mode",
+           "name"
+          ],
+          "additionalProperties": false
+         },
+         "from_numeral": {
+          "type": "string"
+         },
+         "to_numeral": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "symbol",
+         "from",
+         "to",
+         "from_numeral",
+         "to_numeral"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "quality_unstated"
+         },
+         "symbol": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "symbol"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "basis": {
+          "type": "string",
+          "enum": [
+           "symbol",
+           "structure",
+           "evidence",
+           "interpretation"
+          ]
+         },
+         "statement": {
+          "type": "string"
+         },
+         "where": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "section_index": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "chord_indices": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+             }
+            }
+           },
+           "required": [
+            "section_index",
+            "chord_indices"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "const": "ambiguous_span"
+         },
+         "readings": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "object",
+            "properties": {
+             "tonic": {
+              "type": "string"
+             },
+             "mode": {
+              "type": "string",
+              "enum": [
+               "ionian",
+               "dorian",
+               "phrygian",
+               "lydian",
+               "mixolydian",
+               "aeolian",
+               "locrian"
+              ]
+             },
+             "name": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "tonic",
+             "mode",
+             "name"
+            ],
+            "additionalProperties": false
+           },
+           {
+            "type": "object",
+            "properties": {
+             "tonic": {
+              "type": "string"
+             },
+             "mode": {
+              "type": "string",
+              "enum": [
+               "ionian",
+               "dorian",
+               "phrygian",
+               "lydian",
+               "mixolydian",
+               "aeolian",
+               "locrian"
+              ]
+             },
+             "name": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "tonic",
+             "mode",
+             "name"
+            ],
+            "additionalProperties": false
+           }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "relation": {
+          "type": "string",
+          "enum": [
+           "relative",
+           "parallel",
+           "other"
+          ]
+         },
+         "shared_symbols": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "id",
+         "basis",
+         "statement",
+         "where",
+         "type",
+         "readings",
+         "relation",
+         "shared_symbols"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     }
+    },
+    "limitations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string",
+        "enum": [
+         "CHART_ONLY",
+         "TITLE_NOT_USED",
+         "LYRICS_IGNORED",
+         "UNREAD_LINES",
+         "UNICODE_ACCIDENTALS",
+         "NO_CHORD_MARKERS_SKIPPED",
+         "QUALITY_UNSTATED",
+         "ASSUMED_KEY",
+         "SECTION_KEY_OVERRIDES_UNSUPPORTED"
+        ]
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "schema_version",
+    "engine_version",
+    "request_id",
+    "scope",
+    "address",
+    "ordinal",
+    "section",
+    "line_in_section",
+    "symbol",
+    "symbol_facts",
+    "role",
+    "context",
+    "voice_leading_options",
+    "home",
+    "facts",
+    "limitations"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "advertised": {
+  "analyse_chord_chart": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "schema_version": {
+     "type": "string",
+     "const": "1.0"
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "partial",
+      "insufficient_evidence"
+     ],
+     "description": "partial: some lines unread (input_summary)."
+    },
+    "home": {
+     "type": "object",
+     "properties": {
+      "selected": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": {},
+         "description": "Also tonic and mode."
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "source": {
+       "type": "string",
+       "enum": [
+        "detected",
+        "user_override"
+       ]
+      },
+      "certainty": {
+       "type": "string",
+       "enum": [
+        "tentative",
+        "assumed",
+        "insufficient"
+       ],
+       "description": "A word, never a number. tentative: detected; assumed: the user chose it; insufficient: nothing readable."
+      },
+      "selection": {
+       "type": "string",
+       "enum": [
+        "whole_chart_scorer",
+        "section_vote",
+        "opening_chord",
+        "user_override",
+        "none"
+       ]
+      },
+      "doubts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "enum": [
+           "CHOSEN_BY_RULE",
+           "CLOSE_ALTERNATIVE"
+          ]
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": {}
+       }
+      },
+      "alternatives": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "centre": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string"
+           }
+          },
+          "additionalProperties": {},
+          "description": "Also tonic and mode."
+         }
+        },
+        "additionalProperties": {}
+       }
+      },
+      "override_scope": {
+       "anyOf": [
+        {
+         "type": "string",
+         "enum": [
+          "home_and_sections_without_own_key"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "selected",
+      "source",
+      "certainty",
+      "selection",
+      "doubts",
+      "alternatives",
+      "override_scope"
+     ],
+     "additionalProperties": {}
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "index": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "label": {
+        "type": "string"
+       },
+       "label_occurrence": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "centre": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string"
+           }
+          },
+          "additionalProperties": {},
+          "description": "Also tonic and mode."
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "centre_relation": {
+        "anyOf": [
+         {
+          "type": "string",
+          "enum": [
+           "home",
+           "own_centre"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "additionalProperties": {}
+     }
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string",
+        "enum": [
+         "home_evidence",
+         "section_centre",
+         "ambiguous_span",
+         "outside_chord",
+         "cadence",
+         "pivot",
+         "quality_unstated"
+        ]
+       },
+       "basis": {
+        "type": "string",
+        "enum": [
+         "symbol",
+         "structure",
+         "evidence",
+         "interpretation"
+        ]
+       },
+       "statement": {
+        "type": "string",
+        "description": "Leads with its place, counted from 1; quote it as given."
+       },
+       "where": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "section_index": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "chord_indices": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+           }
+          }
+         },
+         "required": [
+          "section_index",
+          "chord_indices"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": {}
+     }
+    },
+    "occurrences": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+     }
+    },
+    "detail_window": {
+     "type": "object",
+     "properties": {
+      "complete": {
+       "type": "boolean"
+      },
+      "next_offset": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": -9007199254740991,
+         "maximum": 9007199254740991
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "additionalProperties": {}
+    },
+    "limitations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {}
+     }
+    }
+   },
+   "required": [
+    "schema_version",
+    "request_id",
+    "status",
+    "home",
+    "sections",
+    "facts",
+    "detail_window",
+    "limitations"
+   ],
+   "additionalProperties": {}
+  },
+  "inspect_chord_occurrence": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "schema_version": {
+     "type": "string",
+     "const": "1.0"
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "address": {
+     "type": "object",
+     "properties": {
+      "section_index": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      },
+      "chord_index_in_section": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "required": [
+      "section_index",
+      "chord_index_in_section"
+     ],
+     "additionalProperties": false
+    },
+    "section": {
+     "type": "object",
+     "properties": {
+      "index": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "label": {
+       "type": "string"
+      },
+      "label_occurrence": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      }
+     },
+     "additionalProperties": {}
+    },
+    "symbol": {
+     "type": "string"
+    },
+    "role": {
+     "type": "object",
+     "properties": {
+      "read_in": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": {},
+       "description": "Also tonic and mode."
+      },
+      "numeral": {
+       "type": "string"
+      },
+      "relationship": {
+       "type": "string"
+      },
+      "is_diatonic": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": {}
+    },
+    "home": {
+     "type": "object",
+     "properties": {
+      "certainty": {
+       "type": "string",
+       "enum": [
+        "tentative",
+        "assumed",
+        "insufficient"
+       ]
+      }
+     },
+     "additionalProperties": {}
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "statement": {
+        "type": "string"
+       },
+       "where": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "section_index": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "chord_indices": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+           }
+          }
+         },
+         "required": [
+          "section_index",
+          "chord_indices"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": {}
+     }
+    }
+   },
+   "required": [
+    "schema_version",
+    "request_id",
+    "address",
+    "section",
+    "symbol",
+    "role",
+    "home",
+    "facts"
+   ],
+   "additionalProperties": {}
+  }
+ },
+ "error": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+   "code": {
+    "type": "string",
+    "enum": [
+     "INVALID_INPUT",
+     "NO_READABLE_CHORDS",
+     "INPUT_TOO_LARGE",
+     "INVALID_OCCURRENCE",
+     "RESULT_TOO_LARGE",
+     "RATE_LIMITED",
+     "ANALYSIS_TIMEOUT",
+     "INTERNAL_ERROR"
+    ]
+   },
+   "message": {
+    "type": "string"
+   },
+   "retry": {
+    "type": "string",
+    "enum": [
+     "correct_arguments",
+     "supply_chart",
+     "shorten_chart",
+     "reselect_occurrence",
+     "use_summary",
+     "retry_later",
+     "retry"
+    ]
+   },
+   "retry_after_seconds": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 9007199254740991
+   },
+   "request_id": {
+    "type": "string"
+   },
+   "details": {
+    "type": "object",
+    "propertyNames": {
+     "type": "string"
+    },
+    "additionalProperties": {}
+   }
+  },
+  "required": [
+   "code",
+   "message",
+   "retry"
+  ],
+  "additionalProperties": false
+ }
+}

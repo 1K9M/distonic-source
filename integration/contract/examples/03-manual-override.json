@@ -1,0 +1,69 @@
+{
+ "id": "03-manual-override",
+ "tool": "analyse_chord_chart",
+ "purpose": "Verses in F, a bridge that is plainly A major, and the user assumes D minor. The assumed key is the home and is labelled assumed; the verses are read in it; the bridge keeps the A the detector hears (D519); the detector's own reading (F major) is reported apart.",
+ "arguments": {
+  "chart": "[Verse]\nF    Bb   C    F\nF    Bb   C    F\n[Bridge]\nA    D    E    A\nA    D    E    A\nF#m  D    E    A\n[Verse]\nF    Bb   C    F",
+  "key_override": {
+   "tonic": "D",
+   "mode": "minor"
+  }
+ },
+ "expect": {
+  "ok": true,
+  "match": {
+   "input": {
+    "key_override": {
+     "tonic": "D",
+     "mode": "aeolian",
+     "name": "D minor (Aeolian)"
+    }
+   },
+   "home": {
+    "selected": {
+     "name": "D minor (Aeolian)"
+    },
+    "source": "user_override",
+    "certainty": "assumed",
+    "selection": "user_override",
+    "doubts": [],
+    "alternatives": [],
+    "supporting_fact_ids": [],
+    "override_scope": "home_and_sections_without_own_key",
+    "detected_reading": {
+     "centre": {
+      "name": "F major (Ionian)"
+     }
+    }
+   },
+   "sections": [
+    {
+     "label": "Verse",
+     "centre": {
+      "name": "D minor (Aeolian)"
+     },
+     "centre_basis": "assumed_key"
+    },
+    {
+     "label": "Bridge",
+     "centre": {
+      "name": "A major (Ionian)"
+     },
+     "centre_relation": "own_centre",
+     "centre_basis": "own_evidence"
+    },
+    {
+     "label": "Verse",
+     "label_occurrence": 2,
+     "centre": {
+      "name": "D minor (Aeolian)"
+     },
+     "centre_basis": "assumed_key"
+    }
+   ]
+  },
+  "limitations_include": [
+   "ASSUMED_KEY"
+  ]
+ }
+}

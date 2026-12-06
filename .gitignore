@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Evaluation corpus: fetched, never committed. See eval/fetch_corpus.sh
+eval/corpus/
+
+# Benchmark corpora: fetched, never committed. See bench/fetch.sh
+bench/corpora/
+
+# Book-corpus working files. `raw/` is fetched source HTML — someone else's
+# copyright, cached only so extraction is repeatable without re-fetching.
+# Nothing in it is ever committed, and no fixture quotes from it.
+bench/books/raw/
+.dev.vars
+.wrangler/
+
+# demo clips (phase 74): recordings and encodes are built, not kept
+demo/out/
+
+# inventory build (phase 82): python bytecode; outputs live under data/ (ignored at the root)
+inventory/__pycache__/
+
+# Song-notes pilot: fetched captions (can hold sung lyrics), model caches, runs.
+calib/data/

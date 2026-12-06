@@ -1,0 +1,21 @@
+{
+ "id": "10-invalid-occurrence",
+ "tool": "inspect_chord_occurrence",
+ "purpose": "An address that is not in this chart is refused with what the chart does have.",
+ "arguments": {
+  "chart": "[Verse]\nC  F  G  C",
+  "section_index": 0,
+  "chord_index_in_section": 4
+ },
+ "expect": {
+  "ok": false,
+  "error": {
+   "code": "INVALID_OCCURRENCE",
+   "retry": "reselect_occurrence",
+   "details": {
+    "section_count": 1,
+    "chords_in_section": 4
+   }
+  }
+ }
+}
